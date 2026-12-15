@@ -91,6 +91,13 @@
 ]
 ],
 [
+89,
+89,
+[
+"        if (asiOk) NewGameStart();\r\n"
+]
+],
+[
 90,
 92,
 []
@@ -260,6 +267,13 @@
 ]
 ],
 [
+162,
+163,
+[
+"        if (best == null) { noSave = true; why = \"no saved game of \" + Episode[who] + \" yet - play it once and save\"; return false; }\r\n"
+]
+],
+[
 171,
 175,
 [
@@ -393,6 +407,13 @@
 []
 ],
 [
+377,
+377,
+[
+"        NewStoryTick(real);\r\n"
+]
+],
+[
 380,
 381,
 [
@@ -415,6 +436,34 @@
 ]
 ],
 [
+405,
+408,
+[
+"                        string why = SwitchCheck(pick, real, out newGame);\r\n",
+"                        if (why != null) { CS_Picker(0, pick, me); CamOff(); Say(why, newGame || offerWho == pick ? 7.0 : 3.0); st = St.Idle; keyWas = false; break; }\r\n"
+]
+],
+[
+424,
+425,
+[
+"                        savedAsked = true; WritePending(pick); if (newGame) try { File.Delete(pendingPath); } catch { }      // (a new story has no arrival scene: it opens with its own intro)\r\n",
+"                        CS_Save(Slot[me]); Log(\"saving \" + Who[me] + \" to slot \" + Slot[me]);\r\n"
+]
+],
+[
+433,
+433,
+[
+"                    if (sr == 2 && !loadAsked && newGame)      // saved: his story starts from the beginning\r\n",
+"                    {\r\n",
+"                        loadAsked = true;\r\n",
+"                        string nw = StartNewGame(pick);\r\n",
+"                        if (nw != null) { Log(\"new game: \" + nw); CS_Fx(0); Recover(); Say(\"couldn't start \" + Episode[pick] + \" - \" + nw); }\r\n",
+"                    }\r\n"
+]
+],
+[
 448,
 450,
 [
@@ -433,7 +482,8 @@
 476,
 477,
 [
-"    void Say(string s) { msg = s; msgUntil = GameMs() / 1000.0 + 3.0; Log(\"msg: \" + s); }\r\n"
+"    void Say(string s) { Say(s, 3.0); }\r\n",
+"    void Say(string s, double secs) { msg = s; msgUntil = GameMs() / 1000.0 + secs; Log(\"msg: \" + s); }\r\n"
 ]
 ],
 [
@@ -867,7 +917,104 @@
 "        SceneHandback(Me());\r\n",
 "        if (weatherHeld) { N.RELEASE_WEATHER(); weatherHeld = false; }\r\n"
 ]
+],
+[
+791,
+792,
+[
+"            if (a[1] == \"go\" && a.Length > 2) { pick = int.Parse(a[2]); string why = SwitchCheck(pick, r, out newGame); if (why != null) Say(why, 7.0); else StartSwitch(r); }\r\n",
+"            else if (a[1] == \"nsforce\") nsForce = true;\r\n"
 ]
 ],
-"sha1": "3769461fd3d3d25f4f7f45262cf39f1c00f0cc61"
+[
+798,
+798,
+[
+"\r\n",
+"    // ------------------------------------------------------------------ a story with no save yet\r\n",
+"    // Switching to a man whose story has never been saved offers it; switching to him again (within 30 s) saves the man you\r\n",
+"    // are, as every switch does, and starts his story from the beginning - the game's own new game (pause menu: Game > New).\r\n",
+"    // Once he is free to move about after its intro he is saved into his switch slot, and from then on he switches as usual.\r\n",
+"    bool noSave, newGame; int offerWho = -1; double offerAt;\r\n",
+"    string NewGamePath { get { return Path.Combine(dir, \"CharacterSwitch.newgame\"); } }\r\n",
+"    static string Name(int who) { return Who[who].Substring(0, 1) + Who[who].Substring(1).ToLowerInvariant(); }\r\n",
+"    // why a switch to this man can't go ahead (null: it can); fresh: it goes ahead as a new game of his story\r\n",
+"    string SwitchCheck(int who, double real, out bool fresh)\r\n",
+"    {\r\n",
+"        fresh = false;\r\n",
+"        string why = CannotSwitch(); if (why != null) return why;\r\n",
+"        string w2; noSave = false;\r\n",
+"        if (EnsureSlot(who, out w2)) { offerWho = -1; return null; }\r\n",
+"        if (!noSave) return w2;\r\n",
+"        if (offerWho == who && real - offerAt < 30) { offerWho = -1; fresh = true; Log(\"new game of \" + Episode[who] + \" accepted\"); return null; }\r\n",
+"        offerWho = who; offerAt = real;\r\n",
+"        return Name(who) + \" has no save yet. Switch to him again to start \" + Episode[who] + \" from the beginning.\";\r\n",
+"    }\r\n",
+"\r\n",
+"    // The restart this plugin uses after a load (byte 18CAFF5 / 47B5C0) passes \"from a save\" to the session start (push 1 at\r\n",
+"    // 494CD2): for this one restart it is 0, as the pause menu's New is, and the story's own start script runs.\r\n",
+"    [UnmanagedFunctionPointer(CallingConvention.ThisCall)] delegate void FadeFn(IntPtr self, int a, int b, int c);\r\n",
+"    const int NgEpisode = 0x11D5E34, NgSavePending = 0x11D5E2A, NgRestart = 0x18CAFF5, NgArg = 0x494CD3, NgFade = 0x84FD60, NgFader = 0x11CAEC0, NgGo = 0x47B5C0;\r\n",
+"    static int Delta() { return System.Diagnostics.Process.GetCurrentProcess().MainModule.BaseAddress.ToInt32() - 0x400000; }\r\n",
+"    static bool NgCodeOk(int d)      // the code as it is in 1.0.8.0\r\n",
+"    {\r\n",
+"        return (RI(NgArg - 3 + d) & 0x00FFFFFF) == 0x6A5353      // 53 53 6A xx: push ebx / push ebx / push xx (xx: 1, or 0 mid-restart)\r\n",
+"            && RI(NgFade + d) == 0x24448B51 && RI(NgGo + d) == unchecked((int)0x83EC8B55);\r\n",
+"    }\r\n",
+"    string StartNewGame(int ep)\r\n",
+"    {\r\n",
+"        int d = Delta();\r\n",
+"        if (!NgCodeOk(d)) return \"other game code there\";\r\n",
+"        if (Marshal.ReadByte(new IntPtr(NgRestart + d)) != 0) return \"the game is already restarting\";\r\n",
+"        if (Marshal.ReadByte(new IntPtr(NgSavePending + d)) != 0) return \"a save is being loaded\";\r\n",
+"        uint old;\r\n",
+"        if (!VirtualProtect(new IntPtr(NgArg + d), 1, 0x40, out old)) return \"code not writable\";\r\n",
+"        try { File.WriteAllText(NewGamePath, ep.ToString(inv)); } catch { }\r\n",
+"        Log(\"new game of \" + Episode[ep] + \" (episode \" + ep + \"): session restart with no save\");\r\n",
+"        Marshal.WriteInt32(new IntPtr(NgEpisode + d), ep);\r\n",
+"        Marshal.WriteByte(new IntPtr(NgArg + d), 0);\r\n",
+"        // put back once the restart has gone through (and again at the next start, should this thread not live to see it)\r\n",
+"        var t = new System.Threading.Thread(() => { try { System.Threading.Thread.Sleep(300); for (int i = 0; i < 60000 && Marshal.ReadByte(new IntPtr(NgRestart + d)) != 0; i++) System.Threading.Thread.Sleep(1); Marshal.WriteByte(new IntPtr(NgArg + d), 1); } catch { } });\r\n",
+"        t.IsBackground = true; t.Start();\r\n",
+"        ((FadeFn)Marshal.GetDelegateForFunctionPointer(new IntPtr(NgFade + d), typeof(FadeFn)))(new IntPtr(NgFader + d), 0, 0, 1);\r\n",
+"        CS_Fx(0);\r\n",
+"        Marshal.WriteByte(new IntPtr(NgRestart + d), 1);\r\n",
+"        ((PlainFn)Marshal.GetDelegateForFunctionPointer(new IntPtr(NgGo + d), typeof(PlainFn)))();\r\n",
+"        return null;\r\n",
+"    }\r\n",
+"\r\n",
+"    int nsWho = -1; double nsCalmFrom = -1, nsAskedAt; bool nsAsked, nsForce;\r\n",
+"    void NewGameStart()\r\n",
+"    {\r\n",
+"        try\r\n",
+"        {\r\n",
+"            int d = Delta();\r\n",
+"            if (NgCodeOk(d) && Marshal.ReadByte(new IntPtr(NgArg + d)) == 0) { uint old; VirtualProtect(new IntPtr(NgArg + d), 1, 0x40, out old); Marshal.WriteByte(new IntPtr(NgArg + d), 1); Log(\"new game: restart code put back\"); }\r\n",
+"            if (!File.Exists(NewGamePath)) return;\r\n",
+"            int w = int.Parse(File.ReadAllText(NewGamePath).Trim(), inv);\r\n",
+"            if (w != me) { File.Delete(NewGamePath); return; }\r\n",
+"            nsWho = me; Log(\"new game of \" + Episode[me] + \": \" + Name(me) + \" is saved to his switch slot once he is free\");\r\n",
+"        }\r\n",
+"        catch (Exception ex) { Log(\"new game start: \" + ex.Message); }\r\n",
+"    }\r\n",
+"    void NewStoryTick(double real)\r\n",
+"    {\r\n",
+"        if (nsWho != me || st != St.Idle) return;\r\n",
+"        if (nsAsked)\r\n",
+"        {\r\n",
+"            int r = CS_SaveResult();\r\n",
+"            if (r == 2) { nsAsked = false; nsWho = -1; try { File.Delete(NewGamePath); } catch { } Log(\"new game: \" + Name(me) + \" saved to slot \" + Slot[me]); Say(Name(me) + \"'s story is saved - you can switch to him from now on.\", 5.0); }\r\n",
+"            else if (r == 3 || real - nsAskedAt > 15) { nsAsked = false; nsCalmFrom = -1; Log(\"new game: save failed (\" + r + \"), tried again later\"); }\r\n",
+"            return;\r\n",
+"        }\r\n",
+"        bool calm = (nsForce ? Control : CannotSwitch() == null) && !N.IS_SCREEN_FADED_OUT() && !N.IS_SCREEN_FADING();      // (nsForce: test hook, mission or not)\r\n",
+"        if (!calm) { nsCalmFrom = -1; return; }\r\n",
+"        if (nsCalmFrom < 0) { nsCalmFrom = real; return; }\r\n",
+"        if (real - nsCalmFrom < 10) return;      // ten quiet seconds after the intro: his story's first save\r\n",
+"        nsAsked = true; nsAskedAt = real; CS_Save(Slot[me]); Log(\"new game: saving \" + Name(me) + \" to slot \" + Slot[me]);\r\n",
+"    }\r\n"
+]
+]
+],
+"sha1": "8d6763c713c565d3d2677faeca5c6c722779ec9e"
 }
