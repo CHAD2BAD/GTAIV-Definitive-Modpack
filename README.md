@@ -191,7 +191,7 @@ Switch between **Niko (GTA IV)**, **Johnny (TLAD)** and **Luis (TBoGT)** at any 
 
 - **Hold Left Alt** (keyboard) or **D-pad Down** (controller) to open the switch wheel.
 - Each character is saved into his own slot when you switch away: **slots 10, 11 and 12** of the load menu (files `SGTA409/410/411`). Don't overwrite those slots by hand.
-- **A character with no save yet:** switching to him tells you so. Switch to him again within 30 seconds and his story starts from the beginning (the same as the pause menu's *Game > New*), after the man you were is saved as usual. Once the new character is free to roam after his first mission, he is saved into his switch slot and switches normally from then on.
+- **A character with no save yet:** switching to him starts his story from the beginning (the same as the pause menu's *Game > New*), after the man you were is saved as usual. Once he is free to roam after his first mission, he is saved into his switch slot and switches normally from then on.
 
 The original mod is for the 1.2 Complete Edition and switches itself off on 1.0.8.0. This modpack **ports it to 1.0.8.0**:
 

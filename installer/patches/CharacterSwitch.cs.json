@@ -437,10 +437,9 @@
 ],
 [
 405,
-408,
+407,
 [
-"                        string why = SwitchCheck(pick, real, out newGame);\r\n",
-"                        if (why != null) { CS_Picker(0, pick, me); CamOff(); Say(why, newGame || offerWho == pick ? 7.0 : 3.0); st = St.Idle; keyWas = false; break; }\r\n"
+"                        string why = SwitchCheck(pick, real, out newGame);\r\n"
 ]
 ],
 [
@@ -932,10 +931,10 @@
 [
 "\r\n",
 "    // ------------------------------------------------------------------ a story with no save yet\r\n",
-"    // Switching to a man whose story has never been saved offers it; switching to him again (within 30 s) saves the man you\r\n",
-"    // are, as every switch does, and starts his story from the beginning - the game's own new game (pause menu: Game > New).\r\n",
+"    // Switching to a man whose story has never been saved saves the man you are, as every switch does, and starts his\r\n",
+"    // story from the beginning - the game's own new game (pause menu: Game > New).\r\n",
 "    // Once he is free to move about after its intro he is saved into his switch slot, and from then on he switches as usual.\r\n",
-"    bool noSave, newGame; int offerWho = -1; double offerAt;\r\n",
+"    bool noSave, newGame;\r\n",
 "    string NewGamePath { get { return Path.Combine(dir, \"CharacterSwitch.newgame\"); } }\r\n",
 "    static string Name(int who) { return Who[who].Substring(0, 1) + Who[who].Substring(1).ToLowerInvariant(); }\r\n",
 "    // why a switch to this man can't go ahead (null: it can); fresh: it goes ahead as a new game of his story\r\n",
@@ -944,11 +943,9 @@
 "        fresh = false;\r\n",
 "        string why = CannotSwitch(); if (why != null) return why;\r\n",
 "        string w2; noSave = false;\r\n",
-"        if (EnsureSlot(who, out w2)) { offerWho = -1; return null; }\r\n",
+"        if (EnsureSlot(who, out w2)) return null;\r\n",
 "        if (!noSave) return w2;\r\n",
-"        if (offerWho == who && real - offerAt < 30) { offerWho = -1; fresh = true; Log(\"new game of \" + Episode[who] + \" accepted\"); return null; }\r\n",
-"        offerWho = who; offerAt = real;\r\n",
-"        return Name(who) + \" has no save yet. Switch to him again to start \" + Episode[who] + \" from the beginning.\";\r\n",
+"        fresh = true; Log(\"no save of \" + Episode[who] + \" yet: his story starts from the beginning\"); return null;\r\n",
 "    }\r\n",
 "\r\n",
 "    // The restart this plugin uses after a load (byte 18CAFF5 / 47B5C0) passes \"from a save\" to the session start (push 1 at\r\n",
@@ -1016,5 +1013,5 @@
 ]
 ]
 ],
-"sha1": "8d6763c713c565d3d2677faeca5c6c722779ec9e"
+"sha1": "a757ca6b9810eca42bfee8e01b7bdcd8f973a604"
 }

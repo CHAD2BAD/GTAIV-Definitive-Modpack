@@ -145,8 +145,8 @@
  {
   "op": "charswitch-dll",
   "path": "IVSDKDotNet/scripts/CharacterSwitch.ivsdk.dll",
-  "size": 57856,
-  "sha1": "8df84dbc94448d492f9bdaf0fe805c918eb51a00"
+  "size": 57344,
+  "sha1": "231b5ba652c44c5c645ad1ec5ef93d497492ad0c"
  },
  {
   "op": "copy",
