@@ -1,0 +1,17 @@
+{
+"base": {
+"archive": "pack",
+"member": "plugins/GTAIV.EFLC.FusionFix.ini",
+"sha1": "e42fcf88c3779fab1c45a1e16f464112a43a7718"
+},
+"ops": [
+[
+68,
+69,
+[
+"SunShaftsDecay = 0.86                         // How fast the rays fade out from the center. [0.0; 1.0]\r\n"
+]
+]
+],
+"sha1": "befda02c454ede1a25f2a81820d0a84262c198a6"
+}

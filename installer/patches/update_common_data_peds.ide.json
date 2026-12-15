@@ -1,0 +1,17 @@
+{
+"base": {
+"archive": "pack",
+"member": "update/common/data/peds.ide",
+"sha1": "7e3453469b838d1fa6604a322a2149a1e24811d2"
+},
+"ops": [
+[
+323,
+324,
+[
+"F_Y_nurse,\t\tf_Y_nurse_p,\t \tCIVFEMALE, \t\tmove_f@bness_a,\t\tGESTURES@FEMALE,\tGESTURES@F_PHONE,\tFACIALS@F_LO,\t\tvisemes@f_lo,\t\t0, \t\tmove_f@bness_a,\t\tnull,\t\t\t-1,-1,\t\tPED_TYPE_PLAYER,\tF_Y_Doctor_01,  \t\tVOICE_PLY_CR\r\n"
+]
+]
+],
+"sha1": "b3434b96a212c9f9a58a99052067c43a893a5b9c"
+}

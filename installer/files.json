@@ -1,0 +1,707 @@
+[
+ {
+  "op": "write",
+  "text": "-norestrictions\r\n-nomemrestrict\r\n",
+  "path": "commandline.txt",
+  "size": 33,
+  "sha1": "dcbdeebdb3befc81bac237bc094d34e86852571e"
+ },
+ {
+  "op": "copy",
+  "archive": "presence",
+  "member": "DiscordRPC.dll",
+  "path": "DiscordRPC.dll",
+  "size": 86016,
+  "sha1": "79f3796dc697aa3f966522a1f45d4988d8d3cb4d"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "Episode4/betaradio.xml",
+  "path": "Episode4/betaradio.xml",
+  "size": 480,
+  "sha1": "4fce0df127bbb866bfe282412fd1da8e370e5a6a"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "american1.gxt",
+  "path": "Episode4/common/text/american.gxt",
+  "size": 14656,
+  "sha1": "301b9b1bfd4ee76dddca34b91a243fb7f631676b"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "french1.gxt",
+  "path": "Episode4/common/text/french.gxt",
+  "size": 15920,
+  "sha1": "55cbf620b1fa1adb25cbc4f50539b6a2993c3ecf"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "german1.gxt",
+  "path": "Episode4/common/text/german.gxt",
+  "size": 14972,
+  "sha1": "124e6dbe732aadc1fbabe8522620c765fd676f73"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "italian1.gxt",
+  "path": "Episode4/common/text/italian.gxt",
+  "size": 14656,
+  "sha1": "882e9660fd41f98400abf262a3875a8566fd75f9"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "russian1.gxt",
+  "path": "Episode4/common/text/russian.gxt",
+  "size": 20976,
+  "sha1": "58336244a651c871d53b7fd4468e8e27f0cc27ec"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "spanish1.gxt",
+  "path": "Episode4/common/text/spanish.gxt",
+  "size": 17500,
+  "sha1": "9ca9475a11b310e5f9b576f50eee6530eea2cbbf"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "Episode4/content.dat",
+  "path": "Episode4/content.dat",
+  "size": 15,
+  "sha1": "dcb2b022c1829dd8869cace74cc17d34f9f2752a"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "Episode4/pc/audio/config/BETARADIO_GAME.DAT16",
+  "path": "Episode4/pc/audio/config/BETARADIO_GAME.DAT16",
+  "size": 3124,
+  "sha1": "40a14da10e92ca4bdab3039d7847d1c9638117a8"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "Episode4/pc/audio/config/BETARADIO_SOUNDS.DAT15",
+  "path": "Episode4/pc/audio/config/BETARADIO_SOUNDS.DAT15",
+  "size": 85711,
+  "sha1": "bc41d22b4cb767038020fae8e38e16ddb4082c96"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "Episode4/pc/audio/config/BETARADIO_SPEECH.DAT",
+  "path": "Episode4/pc/audio/config/BETARADIO_SPEECH.DAT",
+  "size": 346,
+  "sha1": "253b103ef3db654aef57b75f758abd9451f82a43"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "Episode4/pc/audio/config/E1_BETARADIO_GAME.DAT16",
+  "path": "Episode4/pc/audio/config/E1_BETARADIO_GAME.DAT16",
+  "size": 872,
+  "sha1": "f9e3e3f26a058bbd14c745fe15405ff4534dc826"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "Episode4/pc/audio/config/E2_BETARADIO_GAME.DAT16",
+  "path": "Episode4/pc/audio/config/E2_BETARADIO_GAME.DAT16",
+  "size": 316,
+  "sha1": "3022688852b42ba4cc91ce7bb39e5a48b85d5b26"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "Episode4/pc/audio/sfx/betaradio.rpf",
+  "path": "Episode4/pc/audio/sfx/betaradio.rpf",
+  "size": 1564753920,
+  "sha1": "c9372b5d3ab115c7e2d45d2489213b8df9e71faf"
+ },
+ {
+  "op": "copy",
+  "archive": "betaradio",
+  "member": "Episode4/setup2.xml",
+  "path": "Episode4/setup2.xml",
+  "size": 236,
+  "sha1": "55303e67d3f5f862e2bd906f62350d14c05b41b3"
+ },
+ {
+  "op": "copy",
+  "archive": "charswitch",
+  "member": "scripts/CharacterSwitch.ini",
+  "path": "IVSDKDotNet/scripts/CharacterSwitch.ini",
+  "size": 103,
+  "sha1": "ed6d2272e2985b4c582657e076d4e5a2ad165241"
+ },
+ {
+  "op": "charswitch-dll",
+  "path": "IVSDKDotNet/scripts/CharacterSwitch.ivsdk.dll",
+  "size": 53248,
+  "sha1": "f7f9e59dfa49a5d72e7c9c261d20c6e1b602cbee"
+ },
+ {
+  "op": "copy",
+  "archive": "presence",
+  "member": "IVSDKDotNet/scripts/IVPresence.ini",
+  "path": "IVSDKDotNet/scripts/IVPresence.ini",
+  "size": 820,
+  "sha1": "ea08f5d1f46b8ee0589fb8b1e5c4ed408ce486e5"
+ },
+ {
+  "op": "copy",
+  "archive": "presence",
+  "member": "IVSDKDotNet/scripts/IVPresence.ivsdk.dll",
+  "path": "IVSDKDotNet/scripts/IVPresence.ivsdk.dll",
+  "size": 45568,
+  "sha1": "bc825635074eeb66414b98a9f4c0a01c15478586"
+ },
+ {
+  "op": "copy",
+  "archive": "presence",
+  "member": "IVSDKDotNet/scripts/IVPresence/CustomInteriors.json",
+  "path": "IVSDKDotNet/scripts/IVPresence/CustomInteriors.json",
+  "size": 2,
+  "sha1": "97d170e1550eee4afc0af065b78cda302a97674c"
+ },
+ {
+  "op": "copy",
+  "archive": "presence",
+  "member": "IVSDKDotNet/scripts/IVPresence/EpisodeInfo.json",
+  "path": "IVSDKDotNet/scripts/IVPresence/EpisodeInfo.json",
+  "size": 382,
+  "sha1": "a5306ebb5ba22d65f182fbe1619e631f14afa666"
+ },
+ {
+  "op": "copy",
+  "archive": "presence",
+  "member": "IVSDKDotNet/scripts/IVPresence/PredefinedLocations.json",
+  "path": "IVSDKDotNet/scripts/IVPresence/PredefinedLocations.json",
+  "size": 1219,
+  "sha1": "5a630553670d859b920ac4e9fb1d1df494d29f9c"
+ },
+ {
+  "op": "copy",
+  "archive": "presence",
+  "member": "IVSDKDotNet/scripts/IVPresence/RadioStationInfo.json",
+  "path": "IVSDKDotNet/scripts/IVPresence/RadioStationInfo.json",
+  "size": 1632,
+  "sha1": "85d2c60828c109f3052fcdfa4284fd40d5d63de3"
+ },
+ {
+  "op": "patch",
+  "patch": "patches/IVSDKDotNet_scripts_LibertyTweaks.ini.json",
+  "path": "IVSDKDotNet/scripts/LibertyTweaks.ini",
+  "size": 28734,
+  "sha1": "a1b1cbcd9f720858574d3e008f8964abb889d3bc"
+ },
+ {
+  "op": "copy",
+  "archive": "tv",
+  "member": "High quality TV programs/movies/CNT.bik",
+  "path": "movies/CNT.bik",
+  "size": 2206350256,
+  "sha1": "fed5ea4913405d02434e75ed6234c3d1da89cb8a"
+ },
+ {
+  "op": "copy",
+  "archive": "tv",
+  "member": "High quality TV programs/movies/weazel.bik",
+  "path": "movies/weazel.bik",
+  "size": 1800603968,
+  "sha1": "c4da1f1032b25feb6e5c8433ea3217bc46453575"
+ },
+ {
+  "op": "build",
+  "recipe": "recipes/CharacterSwitch.asi.json",
+  "path": "plugins/CharacterSwitch.asi",
+  "size": 307712,
+  "sha1": "a97563bd26eda710984e773f2acab4a96887a11e"
+ },
+ {
+  "op": "write",
+  "text": "[Speed]\n; (off: only for ScriptHookDotNet, which this game does not use) reuse ScriptHookDotNet script builds when the .cs is unchanged (~7 s off every switch and every save load)\nScriptCache=0\n; give ScriptHookDotNet each unchanged .cs as its ready build (another ~2 s off every switch and save load)\nPrecompiledScripts=0\n; during a switch the game streams back to back instead of sleeping 10 ms between pieces (~2 s off)\nFastStreaming=1\nNoSleepWhileLoading=1\n[Look]\n; DLSS Frame Generation pauses while the switch effects are on screen (it blends across hard cuts), back on after\nFrameGenOff=1\n; keeps the effects on top of the ray-traced picture in frames where the game draws no HUD of its own\nUiTrigger=1\n; effect textures that survive the session restart (no frame with nothing on screen)\nDefaultPoolTextures=1\n[Debug]\nCrashLog=0\nTrace=0\nProfile=0\n",
+  "path": "plugins/CharacterSwitch.ini",
+  "size": 854,
+  "sha1": "35d4f2953335fa2ada0ed072bc5ccc486c614410"
+ },
+ {
+  "op": "copy",
+  "archive": "charswitch",
+  "member": "CharacterSwitch/picker.rgba",
+  "path": "plugins/CharacterSwitch/picker.rgba",
+  "size": 2097160,
+  "sha1": "ac172ab5cdab3bd0a54c08bad71fd9543bee8490"
+ },
+ {
+  "op": "patch",
+  "patch": "patches/plugins_GTAIV.EFLC.FusionFix.ini.json",
+  "path": "plugins/GTAIV.EFLC.FusionFix.ini",
+  "size": 8987,
+  "sha1": "befda02c454ede1a25f2a81820d0a84262c198a6"
+ },
+ {
+  "op": "copy",
+  "archive": "grass",
+  "member": "plugins/GTAIV.ProperGrass.asi",
+  "path": "plugins/GTAIV.ProperGrass.asi",
+  "size": 423936,
+  "sha1": "c2eae730c76cee0eb29d1befa1f6613a482f518f"
+ },
+ {
+  "op": "copy",
+  "archive": "longload",
+  "member": "plugins/IVLongerLoadingScreen.asi",
+  "path": "plugins/IVLongerLoadingScreen.asi",
+  "size": 139264,
+  "sha1": "e18d32906c1d9552d584368d61bf6706b43e4fa4"
+ },
+ {
+  "op": "copy",
+  "archive": "longload",
+  "member": "plugins/IVLongerLoadingScreen.ini",
+  "path": "plugins/IVLongerLoadingScreen.ini",
+  "size": 343,
+  "sha1": "8c444143520e2e47b91bae0d50c7457fe0255a32"
+ },
+ {
+  "op": "copy",
+  "archive": "grass",
+  "member": "plugins/ProperGrass.ini",
+  "path": "plugins/ProperGrass.ini",
+  "size": 2637,
+  "sha1": "305816648c7126fb56de024d8e875f49f210826e"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/plugins/VolumetricLights.asi",
+  "path": "plugins/VolumetricLights.asi",
+  "size": 587264,
+  "sha1": "7bb9298328295a07f147a53cc0e861bc4cd1bab5"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/plugins/VolumetricLights.ini",
+  "path": "plugins/VolumetricLights.ini",
+  "size": 2163,
+  "sha1": "d4a56a0675a8ca86be1909f4268bb5bf97e3d669"
+ },
+ {
+  "op": "file",
+  "download": "wa_asi",
+  "path": "plugins/WeaponAnimations_preCE.asi",
+  "size": 118784,
+  "sha1": "ac713e5e1fb660b7bd82b87aab336e5701a83182"
+ },
+ {
+  "op": "copy",
+  "archive": "tv",
+  "member": "High quality TV programs/TBoGT/movies/CNTep2.bik",
+  "path": "TBoGT/movies/CNTep2.bik",
+  "size": 213711820,
+  "sha1": "63a4ae11e9ef7a0702ae2823d765e942db4b7689"
+ },
+ {
+  "op": "copy",
+  "archive": "tv",
+  "member": "High quality TV programs/TBoGT/movies/weazelep2.bik",
+  "path": "TBoGT/movies/weazelep2.bik",
+  "size": 395685168,
+  "sha1": "a9d2a819ed93c6404ed19e5e76b334171dd4af40"
+ },
+ {
+  "op": "copy",
+  "archive": "tv",
+  "member": "High quality TV programs/TLAD/movies/CNTep1.bik",
+  "path": "TLAD/movies/CNTep1.bik",
+  "size": 304519204,
+  "sha1": "fdead409c522b36149d716be76f7d2d864409cbb"
+ },
+ {
+  "op": "copy",
+  "archive": "tv",
+  "member": "High quality TV programs/TLAD/movies/weazelep1.bik",
+  "path": "TLAD/movies/weazelep1.bik",
+  "size": 226927888,
+  "sha1": "c58296d19b511fa15dab58771320f173fa5a9f7e"
+ },
+ {
+  "op": "copy",
+  "archive": "aw",
+  "member": "AW3_Fusion_Overload/Weapon Animations 3.0/update/1Weapon Animations/TBoGT/WA.TBoGT.img",
+  "path": "update/0 Weapon Animations/TBoGT/WA.TBoGT.img",
+  "size": 14168064,
+  "sha1": "86f2cd7059846bd3ad4ec42ae10a7b9af023c92b"
+ },
+ {
+  "op": "copy",
+  "archive": "aw",
+  "member": "AW3_Fusion_Overload/Weapon Animations 3.0/update/1Weapon Animations/TLAD/WA.TLAD.img",
+  "path": "update/0 Weapon Animations/TLAD/WA.TLAD.img",
+  "size": 7505920,
+  "sha1": "d9e58f896c443cee9c2809b2332949b7dcbb61ab"
+ },
+ {
+  "op": "copy",
+  "archive": "aw",
+  "member": "AW3_Fusion_Overload/Weapon Animations 3.0/update/1Weapon Animations/WA.IV.img",
+  "path": "update/0 Weapon Animations/WA.IV.img",
+  "size": 9189376,
+  "sha1": "15b9069070a5bf22f07284e84755c707af91e080"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/1. VolumetricLights/VolumetricLights.img",
+  "path": "update/1. VolumetricLights/VolumetricLights.img",
+  "size": 3289088,
+  "sha1": "e2345e6fa22a0fdbc59a2729749a48b408a45dfb"
+ },
+ {
+  "op": "build",
+  "recipe": "recipes/ExtraPedsIV.img.json",
+  "path": "update/3b Extra Pedestrians/IV/ExtraPedsIV.img",
+  "size": 1232896,
+  "sha1": "25254979943f13fd1d6712ffb85bf9e8653ca3c0"
+ },
+ {
+  "op": "build",
+  "recipe": "recipes/GlatIV.img.json",
+  "path": "update/3b Extra Pedestrians/IV/GlatIV.img",
+  "size": 413696,
+  "sha1": "d8addf6b674bc361c855b0a3fcf2fdcba3ac0246"
+ },
+ {
+  "op": "build",
+  "recipe": "recipes/ExtraPedsTBoGT.img.json",
+  "path": "update/3b Extra Pedestrians/TBoGT/ExtraPedsTBoGT.img",
+  "size": 96256,
+  "sha1": "fb6b83ea4d7f59981e888b55bc563583710bba11"
+ },
+ {
+  "op": "build",
+  "recipe": "recipes/HDStoryCharacters.img.json",
+  "path": "update/5d HD Story Characters/IV/HDStoryCharacters.img",
+  "size": 587970560,
+  "sha1": "f0323a56faef85f9e8874138e217f12faadc5f08"
+ },
+ {
+  "op": "copy",
+  "archive": "peds_opt",
+  "member": "Optional Content/M_Y_Glat_Lo_02 - Bandana & Cap with Glasses Restoration/Compatibility/Scenario Pedestrians/Ambient.dat",
+  "path": "update/common/data/Ambient.dat",
+  "size": 134971,
+  "sha1": "57fa232b1d766ead4fa955e11236df360eb56832"
+ },
+ {
+  "op": "patch",
+  "patch": "patches/update_common_data_animgrp.dat.json",
+  "path": "update/common/data/animgrp.dat",
+  "size": 12461,
+  "sha1": "18834ec1f5ceb0a1dd8b7c48cd89cc658d137b21"
+ },
+ {
+  "op": "patch",
+  "patch": "patches/update_common_data_default.ide.json",
+  "path": "update/common/data/default.ide",
+  "size": 11362,
+  "sha1": "923cb668f7d0aefed33700abb948a7c6c24ddf03"
+ },
+ {
+  "op": "copy",
+  "archive": "coppot_opt",
+  "member": "CoPPoT 2.0.1 - Optional content/Compatibility with LibertyCityPlates/common/data/handling.dat",
+  "path": "update/common/data/handling.dat",
+  "size": 42365,
+  "sha1": "ebc8233bc2d59d78477b531f39416da488688f9c"
+ },
+ {
+  "op": "copy",
+  "archive": "cv_hud",
+  "member": "update/common/data/hud.dat",
+  "path": "update/common/data/hud.dat",
+  "size": 9919,
+  "sha1": "951375a1573860e4a7b236087cec004b439a9852"
+ },
+ {
+  "op": "copy",
+  "archive": "cv_load",
+  "member": "update/common/data/loadingscreens_ingame_pc.dat",
+  "path": "update/common/data/loadingscreens_ingame_pc.dat",
+  "size": 5646,
+  "sha1": "147f3410e30144f012a666ae4b59e5e0a87e551b"
+ },
+ {
+  "op": "copy",
+  "archive": "load360",
+  "member": "update/common/data/loadingscreens_pc.dat",
+  "path": "update/common/data/loadingscreens_pc.dat",
+  "size": 14979,
+  "sha1": "dc2827dccff9088179950552cb3fdd8ed63c1f80"
+ },
+ {
+  "op": "patch",
+  "patch": "patches/update_common_data_peds.ide.json",
+  "path": "update/common/data/peds.ide",
+  "size": 96271,
+  "sha1": "b3434b96a212c9f9a58a99052067c43a893a5b9c"
+ },
+ {
+  "op": "patch",
+  "patch": "patches/update_common_data_visualSettings.dat.json",
+  "path": "update/common/data/visualSettings.dat",
+  "size": 8474,
+  "sha1": "1a302acd6ea706fc8af4be6368d51792c85b19fd"
+ },
+ {
+  "op": "patch",
+  "patch": "patches/update_common_data_WeaponInfo.xml.json",
+  "path": "update/common/data/WeaponInfo.xml",
+  "size": 19156,
+  "sha1": "10b11db194b0d73efa0f1734590bc6e840cf8e4e"
+ },
+ {
+  "op": "copy",
+  "archive": "hqmap",
+  "member": "Update/HQ Map/radar.img",
+  "path": "update/HQ Map/radar.img",
+  "size": 3663872,
+  "sha1": "f0a5dd91dd16d81be8b11f7b85de8ea110b09e0c"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/effects/gtaRainEmitter.xml",
+  "path": "update/pc/data/effects/gtarainemitter.xml",
+  "size": 862,
+  "sha1": "7fb4a545e9797d6fb78577ca5e8e37eafd20ab9d"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/effects/gtaRainRender.xml",
+  "path": "update/pc/data/effects/gtaRainRender.xml",
+  "size": 578,
+  "sha1": "7fe68429a4cbea39b5a00268357162f5f12fd4fa"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/effects/gtaStormEmitter.xml",
+  "path": "update/pc/data/effects/gtaStormEmitter.xml",
+  "size": 853,
+  "sha1": "c2c28684d44182755055445c06a73e895bde9adc"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/effects/gtaStormRender.xml",
+  "path": "update/pc/data/effects/gtaStormRender.xml",
+  "size": 578,
+  "sha1": "7cca86a53eb0c4d22d7d691da8b21d9d0869fafe"
+ },
+ {
+  "op": "patch",
+  "patch": "patches/update_pc_data_maps_props_roadside_lamppost.ide.json",
+  "path": "update/pc/data/maps/props/roadside/lamppost.ide",
+  "size": 41106,
+  "sha1": "a4464aa3074507542c220b5d07d7f845a7542eef"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/maps/props/roadside/traffic.ide",
+  "path": "update/pc/data/maps/props/roadside/traffic.ide",
+  "size": 32900,
+  "sha1": "89a411b54b94f2e90ce2ee88e668665cf1a782dc"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/timecyc.dat",
+  "path": "update/pc/data/timecyc.dat",
+  "size": 67335,
+  "sha1": "2081342603af759ec20c667e7fb509ae2f8504f3"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/timecycext.dat",
+  "path": "update/pc/data/timecycext.dat",
+  "size": 14545,
+  "sha1": "0106ddc5a2d5d1e2f01e3804eb3d25c6d2b22297"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/timecyclemodifiers.dat",
+  "path": "update/pc/data/timecyclemodifiers.dat",
+  "size": 62805,
+  "sha1": "55b7bd927248b10f925fe1a4ead6d2ed38623eb6"
+ },
+ {
+  "op": "build",
+  "recipe": "recipes/playerped.IV.rpf.json",
+  "path": "update/pc/models/cdimages/playerped.rpf",
+  "size": 154155008,
+  "sha1": "5dba4235fd867fc9116a1bbf384603c5739ccf87"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/textures/coronas.wtd",
+  "path": "update/pc/textures/coronas.wtd",
+  "size": 17830,
+  "sha1": "fdceea9ccad5157b967b6e2d186dde76b315c3cf"
+ },
+ {
+  "op": "copy",
+  "archive": "hqmap",
+  "member": "Update/PC/Textures/frontend_360.wtd",
+  "path": "update/pc/textures/frontend_360.wtd",
+  "size": 485191,
+  "sha1": "2f1d147f6e4ca839f848864326477f05b67f296c"
+ },
+ {
+  "op": "copy",
+  "archive": "load360",
+  "member": "update/pc/textures/loadingscreens.wtd",
+  "path": "update/pc/textures/loadingscreens.wtd",
+  "size": 33322404,
+  "sha1": "5dccf15b7f0080a3f9ec1b7abcbd4d1e11122285"
+ },
+ {
+  "op": "copy",
+  "archive": "load360",
+  "member": "update/pc/textures/loadingscreens_ingame.wtd",
+  "path": "update/pc/textures/loadingscreens_ingame.wtd",
+  "size": 15982818,
+  "sha1": "fb6164805c5fc2518a6c736d2ba4bc56fe90ef0e"
+ },
+ {
+  "op": "copy",
+  "archive": "coppot",
+  "member": "Correction of physical parameters of transport 2.0.1/TBoGT/common/data/handling.dat",
+  "path": "update/TBoGT/common/data/handling.dat",
+  "size": 15619,
+  "sha1": "49c53b77968f4f1027e21394acbb660a0c8a07d2"
+ },
+ {
+  "op": "copy",
+  "archive": "cv_hud",
+  "member": "update/TBoGT/common/data/hud.dat",
+  "path": "update/TBoGT/common/data/hud.dat",
+  "size": 10094,
+  "sha1": "d1e92d51cfed7bda718126e5e30b92e0ccc5629c"
+ },
+ {
+  "op": "patch",
+  "patch": "patches/update_TBoGT_common_data_visualSettings.dat.json",
+  "path": "update/TBoGT/common/data/visualSettings.dat",
+  "size": 8474,
+  "sha1": "1a302acd6ea706fc8af4be6368d51792c85b19fd"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/timecyc.dat",
+  "path": "update/TBoGT/pc/data/timecyc.dat",
+  "size": 67335,
+  "sha1": "2081342603af759ec20c667e7fb509ae2f8504f3"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/timecycext.dat",
+  "path": "update/TBoGT/pc/data/timecycext.dat",
+  "size": 14545,
+  "sha1": "0106ddc5a2d5d1e2f01e3804eb3d25c6d2b22297"
+ },
+ {
+  "op": "build",
+  "recipe": "recipes/playerped.TBoGT.rpf.json",
+  "path": "update/TBoGT/pc/models/cdimages/playerped.rpf",
+  "size": 36085760,
+  "sha1": "bd3e61e719c85abdb27c296262f306fbaaba23b8"
+ },
+ {
+  "op": "copy",
+  "archive": "hqmap",
+  "member": "Update/TBOGT/PC/Textures/frontend.wtd",
+  "path": "update/TBoGT/pc/textures/frontend.wtd",
+  "size": 485451,
+  "sha1": "297b651547118a42fc1f37034331b8cea41efd50"
+ },
+ {
+  "op": "copy",
+  "archive": "cv_load",
+  "member": "update/tbogt/pc/textures/loadingscreens.wtd",
+  "path": "update/TBoGT/pc/textures/loadingscreens.wtd",
+  "size": 11723226,
+  "sha1": "d4d1aa81ebc90fa296cd847767b2d9f84b896ac4"
+ },
+ {
+  "op": "copy",
+  "archive": "cv_load",
+  "member": "update/tbogt/pc/textures/loadingscreens_ingame.wtd",
+  "path": "update/TBoGT/pc/textures/loadingscreens_ingame.wtd",
+  "size": 3411054,
+  "sha1": "6e72bbb468c55079cb4f413fbd03cebc0645430a"
+ },
+ {
+  "op": "copy",
+  "archive": "coppot_opt",
+  "member": "CoPPoT 2.0.1 - Optional content/Compatibility with LibertyCityPlates/TLAD/common/data/handling.dat",
+  "path": "update/TLAD/common/data/handling.dat",
+  "size": 13126,
+  "sha1": "0f5482b8957238350a0697e3bc6b11f2f3e50a44"
+ },
+ {
+  "op": "patch",
+  "patch": "patches/update_TLAD_common_data_visualSettings.dat.json",
+  "path": "update/TLAD/common/data/visualSettings.dat",
+  "size": 8474,
+  "sha1": "1a302acd6ea706fc8af4be6368d51792c85b19fd"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/timecyc.dat",
+  "path": "update/TLAD/pc/data/timecyc.dat",
+  "size": 67335,
+  "sha1": "2081342603af759ec20c667e7fb509ae2f8504f3"
+ },
+ {
+  "op": "copy",
+  "archive": "solitude",
+  "member": "to main GTAIV folder/update/pc/data/timecycext.dat",
+  "path": "update/TLAD/pc/data/timecycext.dat",
+  "size": 14545,
+  "sha1": "0106ddc5a2d5d1e2f01e3804eb3d25c6d2b22297"
+ },
+ {
+  "op": "build",
+  "recipe": "recipes/playerped.TLAD.rpf.json",
+  "path": "update/TLAD/pc/models/cdimages/playerped.rpf",
+  "size": 24793088,
+  "sha1": "99a7e094456fc7463b8eca08d6184b1143fff42f"
+ },
+ {
+  "op": "copy",
+  "archive": "hqmap",
+  "member": "Update/TLAD/PC/Textures/frontend.wtd",
+  "path": "update/TLAD/pc/textures/frontend.wtd",
+  "size": 484225,
+  "sha1": "fa29e9422487b05b481dc4e3f4d50881e8cb97ea"
+ }
+]

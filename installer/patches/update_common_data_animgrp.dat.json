@@ -1,0 +1,25 @@
+{
+"base": {
+"archive": "pack",
+"member": "update/common/data/animgrp.dat",
+"sha1": "7512feb321173d69a49ba72f281c8032c76f1a36"
+},
+"ops": [
+[
+104,
+104,
+[
+"WeaponGroup( Streaming, gun@m4 )\r\n",
+"WeaponGroup( Streaming, gun@m40 )\r\n"
+]
+],
+[
+105,
+105,
+[
+"WeaponGroup( Streaming, gun@psg )\r\n"
+]
+]
+],
+"sha1": "18834ec1f5ceb0a1dd8b7c48cd89cc658d137b21"
+}

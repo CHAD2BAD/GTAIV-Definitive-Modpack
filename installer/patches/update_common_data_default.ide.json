@@ -1,0 +1,25 @@
+{
+"base": {
+"archive": "pack",
+"member": "update/common/data/default.ide",
+"sha1": "e8e4aa35cb8005a815b6f3582540cd7f2974ad9b"
+},
+"ops": [
+[
+52,
+53,
+[
+"w_m4, \t\t\tw_m4, \t\t\tgun@m4, \t\t1, \t50, \t0\r\n"
+]
+],
+[
+55,
+57,
+[
+"w_psg1, \t\tw_psg1, \t\tgun@psg, \t\t1, \t50, \t0\r\n",
+"w_rifle, \t\tw_rifle, \t\tgun@m40, \t\t1, \t50, \t0\r\n"
+]
+]
+],
+"sha1": "923cb668f7d0aefed33700abb948a7c6c24ddf03"
+}

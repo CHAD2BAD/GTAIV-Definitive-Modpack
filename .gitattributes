@@ -1,0 +1,5 @@
+*.bat -text
+*.ps1 -text
+*.cs -text
+*.json -text
+*.txt -text

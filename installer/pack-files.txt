@@ -1,0 +1,649 @@
+ClonksCodingLib.GTAIV.dll
+ClonksCodingLib.GTAIV.xml
+DLSSIV/amd_ags_x64.dll
+DLSSIV/amd_fidelityfx_loader_dx12.dll
+DLSSIV/amd_fidelityfx_upscaler_dx12.dll
+DLSSIV/dlssiv-fg.dll
+DLSSIV/dlssiv-helper.exe
+DLSSIV/libxess.dll
+DLSSIV/licenses/LICENSE-AMD-AGS.txt
+DLSSIV/licenses/LICENSE-AMD-FSR1.txt
+DLSSIV/licenses/LICENSE-AMD-FidelityFX-SDK.txt
+DLSSIV/licenses/LICENSE-DLSS-IV.txt
+DLSSIV/licenses/LICENSE-DLSS5-Feeder.txt
+DLSSIV/licenses/LICENSE-DXVK.txt
+DLSSIV/licenses/LICENSE-Intel-XeSS.txt
+DLSSIV/licenses/LICENSE-Khronos-Vulkan-Headers.txt
+DLSSIV/licenses/LICENSE-LatencyFleX.txt
+DLSSIV/licenses/LICENSE-NVIDIA-DLSS-SDK.txt
+DLSSIV/licenses/THIRD-PARTY.txt
+DLSSIV/nvngx_dlss.dll
+GTAIV.exe
+GTAIV.exe.cat
+GTAIV.exe.cdf
+GTAIV.exe.cfg
+GTAIVSetupUtility.exe
+IVSDK/1070.ini
+IVSDK/1080.ini
+IVSDK/README.txt
+IVSDKDotNet/IVSDKDotNet.Manager.dll
+IVSDKDotNet/bin/Newtonsoft.Json.dll
+IVSDKDotNet/bin/ScriptHookDotNet.dll
+IVSDKDotNet/config.ini
+IVSDKDotNet/data/natives.txt
+IVSDKDotNet/data/public-sans.regular.ttf
+IVSDKDotNet/scripts/BetterRace.ini
+IVSDKDotNet/scripts/BetterRace.ivsdk.dll
+IVSDKDotNet/scripts/LibertyTweaks.ini
+IVSDKDotNet/scripts/LibertyTweaks.ivsdk.dll
+IVSDKDotNet/scripts/LibertyTweaks/ArmoredCops/armoredCops.img
+IVSDKDotNet/scripts/LibertyTweaks/ImprovedWardrobe/ClothesVanLocations.txt
+IVSDKDotNet/scripts/LibertyTweaks/LibertyTweaks.save
+IVSDKDotNet/scripts/LibertyTweaks/MoreBlips/Blips.txt
+IVSDKDotNet/scripts/LibertyTweaks/MoreFreebies/Freebies.txt
+IVSDKDotNet/scripts/LibertyTweaks/MoreFreebies/Help.txt
+IVSDKDotNet/scripts/LibertyTweaks/ParkedCarLocations.txt
+IVSDKDotNet/scripts/LibertyTweaks/PersonalVehicles/BuffServiceLocations.txt
+IVSDKDotNet/scripts/LibertyTweaks/PersonalVehicles/ImpoundLocations.txt
+IVSDKDotNet/scripts/LibertyTweaks/PersonalVehicles/TrackerServiceLocations.txt
+IVSDKDotNet/scripts/LibertyTweaks/RandomEvents/Mudbogging.txt
+IVSDKDotNet/scripts/LibertyTweaks/Snacks/snacks.dat
+IVSDKDotNet/scripts/LibertyTweaks/Snacks/snacks.ide
+IVSDKDotNet/scripts/LibertyTweaks/Snacks/snacks.img
+IVSDKDotNet/scripts/LibertyTweaks/WarpToShore/WarpLocations.txt
+IVSDKDotNet/scripts/LibertyTweaks/WeaponMagazines/mags.dat
+IVSDKDotNet/scripts/LibertyTweaks/WeaponMagazines/mags.ide
+IVSDKDotNet/scripts/LibertyTweaks/WeaponMagazines/mags.img
+IVSDKDotNet/scripts/ProjectThunderIV.ini
+IVSDKDotNet/scripts/ProjectThunderIV.ivsdk.dll
+IVSDKDotNet/scripts/ProjectThunderIV/Audio/blackout.mp3
+IVSDKDotNet/scripts/ProjectThunderIV/Audio/wdsfx.mp3
+IVSDKDotNet/scripts/ProjectThunderIV/Data/ElectricalSubstations.json
+IVSDKDotNet/scripts/ProjectThunderIV/Data/ScriptedLightning.json
+IVSDKDotNet/scripts/ProjectThunderIV/GTAIVSoundPack.json
+IVSDKDotNet/scripts/ProjectThunderIV/GTAIV_SoundPack/1.mp3
+IVSDKDotNet/scripts/ProjectThunderIV/GTAIV_SoundPack/2.mp3
+IVSDKDotNet/scripts/ProjectThunderIV/GTAIV_SoundPack/3.mp3
+IVSDKDotNet/scripts/ProjectThunderIV/GTAIV_SoundPack/4.mp3
+IVSDKDotNet/scripts/desktop.ini
+IVSDKDotNetWrapper.dll
+IVSDKDotNetWrapper.xml
+ManagedBass.dll
+NAudio.dll
+PlayGTAIV.exe
+VAmbiance/gun/1/1.mp3
+VAmbiance/gun/1/2.mp3
+VAmbiance/gun/1/3.mp3
+VAmbiance/gun/10/1.mp3
+VAmbiance/gun/10/2.mp3
+VAmbiance/gun/10/3.mp3
+VAmbiance/gun/2/1.mp3
+VAmbiance/gun/3/1.mp3
+VAmbiance/gun/4/1.mp3
+VAmbiance/gun/4/2.mp3
+VAmbiance/gun/4/3.mp3
+VAmbiance/gun/5/1.mp3
+VAmbiance/gun/5/2.mp3
+VAmbiance/gun/5/3.mp3
+VAmbiance/gun/6/1.mp3
+VAmbiance/gun/6/2.mp3
+VAmbiance/gun/6/3.mp3
+VAmbiance/gun/7/1.mp3
+VAmbiance/gun/8/1.mp3
+VAmbiance/gun/9/1.mp3
+VAmbiance/gun/Types.txt
+VAmbiance/secret/aiden/1.mp3
+VAmbiance/secret/aiden/2.mp3
+VAmbiance/secret/aiden/3.mp3
+VAmbiance/secret/aiden/4.mp3
+VAmbiance/secret/aiden/5.mp3
+VAmbiance/secret/aiden/6.mp3
+VAmbiance/secret/aiden/7.mp3
+VAmbiance/secret/aiden/8.mp3
+VAmbiance/vehicle/1/1.mp3
+VAmbiance/vehicle/1/2.mp3
+VAmbiance/vehicle/1/3.mp3
+VAmbiance/vehicle/1/4.mp3
+VAmbiance/vehicle/1/5.mp3
+VAmbiance/vehicle/10/1.mp3
+VAmbiance/vehicle/10/2.mp3
+VAmbiance/vehicle/10/3.mp3
+VAmbiance/vehicle/10/4.mp3
+VAmbiance/vehicle/11/1.mp3
+VAmbiance/vehicle/11/2.mp3
+VAmbiance/vehicle/11/3.mp3
+VAmbiance/vehicle/11/4.mp3
+VAmbiance/vehicle/11/5.mp3
+VAmbiance/vehicle/11/6.mp3
+VAmbiance/vehicle/11/7.mp3
+VAmbiance/vehicle/2/1.mp3
+VAmbiance/vehicle/2/2.mp3
+VAmbiance/vehicle/2/3.mp3
+VAmbiance/vehicle/2/4.mp3
+VAmbiance/vehicle/2/5.mp3
+VAmbiance/vehicle/2/6.mp3
+VAmbiance/vehicle/2/7.mp3
+VAmbiance/vehicle/3/1.mp3
+VAmbiance/vehicle/3/2.mp3
+VAmbiance/vehicle/3/3.mp3
+VAmbiance/vehicle/3/4.mp3
+VAmbiance/vehicle/3/5.mp3
+VAmbiance/vehicle/3/6.mp3
+VAmbiance/vehicle/4/1.mp3
+VAmbiance/vehicle/4/2.mp3
+VAmbiance/vehicle/4/3.mp3
+VAmbiance/vehicle/4/4.mp3
+VAmbiance/vehicle/4/5.mp3
+VAmbiance/vehicle/4/6.mp3
+VAmbiance/vehicle/4/7.mp3
+VAmbiance/vehicle/5/1.mp3
+VAmbiance/vehicle/5/2.mp3
+VAmbiance/vehicle/5/3.mp3
+VAmbiance/vehicle/5/4.mp3
+VAmbiance/vehicle/5/5.mp3
+VAmbiance/vehicle/5/6.mp3
+VAmbiance/vehicle/5/7.mp3
+VAmbiance/vehicle/6/1.mp3
+VAmbiance/vehicle/6/10.mp3
+VAmbiance/vehicle/6/11.mp3
+VAmbiance/vehicle/6/12.mp3
+VAmbiance/vehicle/6/13.mp3
+VAmbiance/vehicle/6/14.mp3
+VAmbiance/vehicle/6/15.mp3
+VAmbiance/vehicle/6/16.mp3
+VAmbiance/vehicle/6/17.mp3
+VAmbiance/vehicle/6/18.mp3
+VAmbiance/vehicle/6/2.mp3
+VAmbiance/vehicle/6/3.mp3
+VAmbiance/vehicle/6/4.mp3
+VAmbiance/vehicle/6/5.mp3
+VAmbiance/vehicle/6/6.mp3
+VAmbiance/vehicle/6/7.mp3
+VAmbiance/vehicle/6/8.mp3
+VAmbiance/vehicle/6/9.mp3
+VAmbiance/vehicle/7/1.mp3
+VAmbiance/vehicle/7/2.mp3
+VAmbiance/vehicle/7/3.mp3
+VAmbiance/vehicle/7/4.mp3
+VAmbiance/vehicle/7/5.mp3
+VAmbiance/vehicle/7/6.mp3
+VAmbiance/vehicle/8/1.mp3
+VAmbiance/vehicle/8/2.mp3
+VAmbiance/vehicle/8/3.mp3
+VAmbiance/vehicle/8/4.mp3
+VAmbiance/vehicle/8/5.mp3
+VAmbiance/vehicle/8/6.mp3
+VAmbiance/vehicle/9/1.mp3
+VAmbiance/vehicle/9/2.mp3
+VAmbiance/vehicle/9/3.mp3
+VAmbiance/vehicle/9/4.mp3
+VAmbiance/vehicle/9/5.mp3
+VAmbiance/vehicle/9/6.mp3
+VAmbiance/vehicle/9/7.mp3
+bass.dll
+common/data/cdimages/script.img
+d3d9.cfg
+d3d9.dll
+dinput8.dll
+play.dll
+plugins/CloudFixIV.asi
+plugins/DLSS-IV.asi
+plugins/DLSS-IV.cfg
+plugins/DriveByPreAim.asi
+plugins/GTAIV.EFLC.FusionFix.asi
+plugins/GTAIV.EFLC.FusionFix.cfg
+plugins/GTAIV.EFLC.FusionFix.ini
+plugins/GTAIV.FusionRainDroplets.asi
+plugins/GTAIV.FusionRainDroplets.cfg
+plugins/IV.EFLC.OpenPreCEPatch.asi
+plugins/IV.EFLC.OpenPreCEPatch.ini
+plugins/IVSDKDotNet.asi
+plugins/LibertyCityPlates.asi
+plugins/LibertyCityPlates.txt
+plugins/SISCO.asi
+plugins/VAmbience.asi
+plugins/VAmbience.ini
+plugins/XLivelessAddon.asi
+plugins/XLivelessAddon.ini
+update/0 Minor Mods/BetaBankOfLiberty.img
+update/0 Minor Mods/IV/BetaBankOfLibertyIV.img
+update/0 Minor Mods/IV/IAP.IV.img
+update/0 Minor Mods/IV/IVMinorMods.img
+update/0 Minor Mods/MinorMods.img
+update/0 Minor Mods/StatueLOD.img
+update/0 Minor Mods/TBoGT/BetaBankOfLibertyTBoGT.img
+update/0 Minor Mods/TBoGT/IAP.TBoGT.img
+update/0 Minor Mods/TBoGT/TBoGTMinorMods.img
+update/0 Minor Mods/TLAD/BetaBankOfLibertyTLAD.img
+update/0 Minor Mods/TLAD/IAP.TLAD.img
+update/0 Minor Mods/TLAD/TLADMinorMods.img
+update/1 Potential Grim/IV/PotentialGrimIV.img
+update/1 Potential Grim/PotentialGrim.img
+update/1 Potential Grim/TBoGT/PotentialGrimTBoGT.img
+update/1 Potential Grim/TBoGT/RenameToEnable.img_
+update/1 Potential Grim/TLAD/PotentialGrimTLAD.img
+update/1 Potential Grim/TLAD/RenameToEnable.img_
+update/10 More Visible Interiors/IV/IVMVI.img
+update/10 More Visible Interiors/MVI.img
+update/10 More Visible Interiors/TBoGT/TBOGTMVI.img
+update/10 More Visible Interiors/TLAD/TLADMVI.img
+update/2a Props Restoration/IV/IVProps.img
+update/2a Props Restoration/Props_Restoration.img
+update/2a Props Restoration/TBoGT/TBoGTProps.img
+update/2a Props Restoration/TLAD/TLADProps.img
+update/2b Restored Vegetation/IV/VegIV.img
+update/2b Restored Vegetation/RestoredVegetation.img
+update/2b Restored Vegetation/TBoGT/VegTBOGT.img
+update/2b Restored Vegetation/TLAD/VegTLAD.img
+update/2c Restored Graffiti/IV/GraffIV.img
+update/2c Restored Graffiti/RestoredGraffiti.img
+update/2c Restored Graffiti/TBOGT/GraffTBOGT.img
+update/2c Restored Graffiti/TLAD/GraffTLAD.img
+update/3a Various Pedestrian Actions/VPA.img
+update/3b Restored Pedestrians/IV/ResPedsScriptsIV.img
+update/3b Restored Pedestrians/RestoredPeds.img
+update/3b Restored Pedestrians/TBoGT/ResPedsScriptsTBoGT.img
+update/3b Restored Pedestrians/TLAD/ResPedsScriptsTLAD.img
+update/4 Higher Resolution Misc Pack/Ash_HiRes_Misc_IV.img
+update/4 Higher Resolution Misc Pack/TBOGT/Ash_HiRes_Misc_TBOGT.img
+update/4 Higher Resolution Misc Pack/TLAD/Ash_HiRes_Misc_TLAD.img
+update/4 Higher Resolution Misc Pack/weapons_HQspec -deleteifyouhaveweaponmods.img
+update/5a Vehicle Mods/IV_Vehicle_Pack.img
+update/5a Vehicle Mods/ResizedBlista.img
+update/5a Vehicle Mods/SchottlerParkedVehicleFix.img
+update/5a Vehicle Mods/TBOGT/IV_TBOGT_Vehicle_Pack.img
+update/5a Vehicle Mods/TLAD/IV_TLAD_Vehicle_Pack.img
+update/5b GTAIV.EFLC.CityPlates/GTAIV.EFLC.CityPlates.img
+update/5b GTAIV.EFLC.CityPlates/TBOGT/TBOGT.CityPlates.img
+update/5b GTAIV.EFLC.CityPlates/TLAD/TLAD.CityPlates.img
+update/5c SensibleRivalCars/IV/SensibleRivalCars.img
+update/6 Characters Fixes/CharactersFixes.img
+update/6 Characters Fixes/IV/CharactersFixes.IV.img
+update/6 Characters Fixes/TBoGT/CharactersFixes.TBoGT.img
+update/6 Characters Fixes/TLAD/CharactersFixes.TLAD.img
+update/7 Console Visuals/ConsoleAnims.img
+update/7 Console Visuals/ConsoleFences.img
+update/7 Console Visuals/ConsolePeds.img
+update/7 Console Visuals/ConsoleVegetation.img
+update/7 Console Visuals/IV/ConsoleAnims.img
+update/7 Console Visuals/IV/ConsolePedsIV.img
+update/7 Console Visuals/TBoGT/ConsoleAnims.img
+update/7 Console Visuals/TLAD/ConsoleAnims.img
+update/7 Console Visuals/TLAD/ConsolePedsTLAD.img
+update/8 Better Vegetation/Better.Tree.LODs.img
+update/8 Better Vegetation/grass.img
+update/9 Project Glass/IV/Project.Glass.IV.img
+update/9 Project Glass/Project.Glass.img
+update/GTAIV.EFLC.FusionFix/GTAIV.EFLC.FusionFix.img
+update/GTAIV.EFLC.FusionFix/IV/GTAIV.FusionFix.img
+update/GTAIV.EFLC.FusionFix/TBOGT/TBOGT.FusionFix.img
+update/GTAIV.EFLC.FusionFix/TLAD/TLAD.FusionFix.img
+update/TBoGT/common/data/carcols.dat
+update/TBoGT/common/data/cargrp.dat
+update/TBoGT/common/data/fonts.dat
+update/TBoGT/common/data/frontend_menus.xml
+update/TBoGT/common/data/hud.dat
+update/TBoGT/common/data/maps/occlu.ipl
+update/TBoGT/common/data/maps/scenario2.ipl
+update/TBoGT/common/data/pedgrp.dat
+update/TBoGT/common/data/pedpersonality.dat
+update/TBoGT/common/data/peds.ide
+update/TBoGT/common/data/vehicles.ide
+update/TBoGT/common/data/visualSettings.dat
+update/TBoGT/content.dat
+update/TBoGT/downsplit.dat
+update/TBoGT/e2_audio.xml
+update/TBoGT/e2_radio.xml
+update/TBoGT/pc/audio/config/EP2_GAME.DAT16
+update/TBoGT/pc/audio/config/EP2_RADIO_GAME.DAT16
+update/TBoGT/pc/audio/config/EP2_RADIO_SOUNDS.DAT15
+update/TBoGT/pc/audio/config/EP2_SOUNDS.DAT15
+update/TBoGT/pc/audio/sfx/RR_EP2_SFX.rpf
+update/TBoGT/pc/data/maps/east/bronx_e2.wpl
+update/TBoGT/pc/data/maps/east/brook_n.wpl
+update/TBoGT/pc/data/maps/east/brook_s2.wpl
+update/TBoGT/pc/data/maps/east/queens_m.wpl
+update/TBoGT/pc/data/maps/east/queens_w2.wpl
+update/TBoGT/pc/data/maps/interiors/e2_int_13.ide
+update/TBoGT/pc/data/maps/interiors/e2_int_15.ide
+update/TBoGT/pc/data/maps/interiors/e2_int_3.ide
+update/TBoGT/pc/data/maps/interiors/e2_int_7.ide
+update/TBoGT/pc/data/maps/manhat/manhat01.wpl
+update/TBoGT/pc/data/maps/manhat/manhat06.wpl
+update/TBoGT/pc/data/maps/manhat/manhat08.wpl
+update/TBoGT/pc/data/maps/manhat/manhat12.wpl
+update/TBoGT/pc/data/timecyc.dat
+update/TBoGT/pc/data/timecycext.dat
+update/TBoGT/pc/models/cdimages/playerped.rpf
+update/TBoGT/pc/textures/dancing.wtd
+update/TBoGT/pc/textures/hud.wtd
+update/TBoGT/pc/textures/radio_hud_colored.wtd
+update/TBoGT/pc/textures/radio_hud_colored_eflc.wtd
+update/TBoGT/pc/textures/radio_hud_noncolored.wtd
+update/TBoGT/pc/textures/radio_hud_noncolored_eflc.wtd
+update/TBoGT/setup2.xml
+update/TLAD/common/data/WeaponInfo.xml
+update/TLAD/common/data/carcols.dat
+update/TLAD/common/data/cargrp.dat
+update/TLAD/common/data/frontend_menus.xml
+update/TLAD/common/data/frontend_pc.dat
+update/TLAD/common/data/handling.dat
+update/TLAD/common/data/maps/scenario2E1.ipl
+update/TLAD/common/data/pedgrp.dat
+update/TLAD/common/data/pedpersonality.dat
+update/TLAD/common/data/peds.ide
+update/TLAD/common/data/popcycle.dat
+update/TLAD/common/data/popcycle.dat_alt
+update/TLAD/common/data/vehicles.ide
+update/TLAD/content.dat
+update/TLAD/downsplit.dat
+update/TLAD/e1_audio.xml
+update/TLAD/e1_radio.xml
+update/TLAD/pc/audio/config/BYeah.DAT16
+update/TLAD/pc/audio/config/EP1_GAME.DAT16
+update/TLAD/pc/audio/config/EP1_RADIO_GAME.DAT16
+update/TLAD/pc/audio/config/EP1_RADIO_SOUNDS.DAT15
+update/TLAD/pc/audio/config/EP1_RADIO_SPEECH.DAT
+update/TLAD/pc/audio/config/EP1_SOUNDS.DAT15
+update/TLAD/pc/audio/sfx/RR_EP1_SFX.rpf
+update/TLAD/pc/data/effects/gta_ep1.wpfl
+update/TLAD/pc/data/maps/east/bronx_e2.ide
+update/TLAD/pc/data/maps/east/bronx_e2.wpl
+update/TLAD/pc/data/maps/east/queens_w2.ide
+update/TLAD/pc/data/maps/east/queens_w2.wpl
+update/TLAD/pc/data/maps/interiors/int_2.ide
+update/TLAD/pc/data/maps/manhat/manhat01.ide
+update/TLAD/pc/data/maps/manhat/manhat01.wpl
+update/TLAD/pc/data/maps/manhat/manhat06.wpl
+update/TLAD/pc/data/maps/manhat/manhat08.wpl
+update/TLAD/pc/data/maps/manhat/manhat12.wpl
+update/TLAD/pc/data/timecyc.dat
+update/TLAD/pc/data/timecycext.dat
+update/TLAD/pc/models/cdimages/playerped.rpf
+update/TLAD/pc/textures/hud.wtd
+update/TLAD/pc/textures/radio_hud_colored.wtd
+update/TLAD/pc/textures/radio_hud_colored_eflc.wtd
+update/TLAD/pc/textures/radio_hud_noncolored.wtd
+update/TLAD/pc/textures/radio_hud_noncolored_eflc.wtd
+update/TLAD/setup2.xml
+update/Various Fixes/IV/IVWPL.img
+update/Various Fixes/IV/LODFixes.img
+update/Various Fixes/RusFix.img
+update/Various Fixes/StatueLOD.img
+update/Various Fixes/TBoGT/LODFixesTBoGT.img
+update/Various Fixes/TBoGT/TBoGTWPL.img
+update/Various Fixes/TBoGT/VariousFixesTBoGT.img
+update/Various Fixes/TLAD/LODFixesTLAD.img
+update/Various Fixes/TLAD/TLADWPL.img
+update/Various Fixes/TLAD/VariousFixesTLAD.img
+update/Various Fixes/VariousFixes.img
+update/common/data/Ambient.dat
+update/common/data/Scenarios.dat
+update/common/data/ShockingEvents.dat
+update/common/data/WeaponInfo.xml
+update/common/data/animgrp.dat
+update/common/data/carcols.dat
+update/common/data/cargrp.dat
+update/common/data/default.ide
+update/common/data/frontend_menus.xml
+update/common/data/frontend_pc.dat
+update/common/data/gta.dat
+update/common/data/handling.dat
+update/common/data/maps/occlu.ipl
+update/common/data/maps/scenarios.ipl
+update/common/data/maps/scenarios2.ipl
+update/common/data/materials/materials.dat
+update/common/data/materials/procedural.dat
+update/common/data/newchar.ide
+update/common/data/paths/TracksPlaneInFlight.dat
+update/common/data/paths/TracksPlaneInFlight2.dat
+update/common/data/paths/TracksPlaneInFlight3.dat
+update/common/data/paths/TracksPlaneInFlight4.dat
+update/common/data/paths/TracksPlaneOnGround1.dat
+update/common/data/paths/TracksPlaneOnGround2.dat
+update/common/data/pedVariations.dat
+update/common/data/pedgrp.dat
+update/common/data/pedpersonality.dat
+update/common/data/peds.ide
+update/common/data/popcycle.dat
+update/common/data/popcycle.dat_alt
+update/common/data/vehicles.ide
+update/common/data/visualSettings.dat
+update/common/shaders/db/gta_trees_extended.sps
+update/common/shaders/db/gta_wire.sps
+update/common/shaders/dcl/gta_trees_extended.dcl
+update/common/shaders/win32_30/cascadeConvert.fxc
+update/common/shaders/win32_30/cascadeGen.fxc
+update/common/shaders/win32_30/deferred_lighting.fxc
+update/common/shaders/win32_30/gpuptfx_simplerender.fxc
+update/common/shaders/win32_30/gpuptfx_update.fxc
+update/common/shaders/win32_30/gta_atmoscatt_clouds.fxc
+update/common/shaders/win32_30/gta_cubemap_reflect.fxc
+update/common/shaders/win32_30/gta_cutout_fence.fxc
+update/common/shaders/win32_30/gta_decal.fxc
+update/common/shaders/win32_30/gta_decal_amb_only.fxc
+update/common/shaders/win32_30/gta_decal_dirt.fxc
+update/common/shaders/win32_30/gta_decal_glue.fxc
+update/common/shaders/win32_30/gta_decal_normal_only.fxc
+update/common/shaders/win32_30/gta_default.fxc
+update/common/shaders/win32_30/gta_diffuse_instance.fxc
+update/common/shaders/win32_30/gta_emissive.fxc
+update/common/shaders/win32_30/gta_emissivenight.fxc
+update/common/shaders/win32_30/gta_emissivestrong.fxc
+update/common/shaders/win32_30/gta_glass.fxc
+update/common/shaders/win32_30/gta_glass_emissive.fxc
+update/common/shaders/win32_30/gta_glass_emissivenight.fxc
+update/common/shaders/win32_30/gta_glass_normal_spec_reflect.fxc
+update/common/shaders/win32_30/gta_glass_reflect.fxc
+update/common/shaders/win32_30/gta_glass_spec.fxc
+update/common/shaders/win32_30/gta_grass.fxc
+update/common/shaders/win32_30/gta_hair_sorted_alpha.fxc
+update/common/shaders/win32_30/gta_hair_sorted_alpha_exp.fxc
+update/common/shaders/win32_30/gta_im.fxc
+update/common/shaders/win32_30/gta_normal.fxc
+update/common/shaders/win32_30/gta_normal_cubemap_reflect.fxc
+update/common/shaders/win32_30/gta_normal_decal.fxc
+update/common/shaders/win32_30/gta_normal_reflect.fxc
+update/common/shaders/win32_30/gta_normal_reflect_alpha.fxc
+update/common/shaders/win32_30/gta_normal_reflect_decal.fxc
+update/common/shaders/win32_30/gta_normal_spec.fxc
+update/common/shaders/win32_30/gta_normal_spec_cubemap_reflect.fxc
+update/common/shaders/win32_30/gta_normal_spec_decal.fxc
+update/common/shaders/win32_30/gta_normal_spec_reflect.fxc
+update/common/shaders/win32_30/gta_normal_spec_reflect_decal.fxc
+update/common/shaders/win32_30/gta_normal_spec_reflect_emissive.fxc
+update/common/shaders/win32_30/gta_normal_spec_reflect_emissivenight.fxc
+update/common/shaders/win32_30/gta_parallax.fxc
+update/common/shaders/win32_30/gta_parallax_specmap.fxc
+update/common/shaders/win32_30/gta_parallax_steep.fxc
+update/common/shaders/win32_30/gta_ped.fxc
+update/common/shaders/win32_30/gta_ped_face.fxc
+update/common/shaders/win32_30/gta_ped_reflect.fxc
+update/common/shaders/win32_30/gta_ped_skin.fxc
+update/common/shaders/win32_30/gta_ped_skin_blendshape.fxc
+update/common/shaders/win32_30/gta_projtex.fxc
+update/common/shaders/win32_30/gta_projtex_steep.fxc
+update/common/shaders/win32_30/gta_radar.fxc
+update/common/shaders/win32_30/gta_reflect.fxc
+update/common/shaders/win32_30/gta_reflect_decal.fxc
+update/common/shaders/win32_30/gta_rmptfx_gpurender.fxc
+update/common/shaders/win32_30/gta_rmptfx_litsprite.fxc
+update/common/shaders/win32_30/gta_rmptfx_mesh.fxc
+update/common/shaders/win32_30/gta_rmptfx_raindrops.fxc
+update/common/shaders/win32_30/gta_spec.fxc
+update/common/shaders/win32_30/gta_spec_decal.fxc
+update/common/shaders/win32_30/gta_spec_reflect.fxc
+update/common/shaders/win32_30/gta_spec_reflect_decal.fxc
+update/common/shaders/win32_30/gta_terrain_va_2lyr.fxc
+update/common/shaders/win32_30/gta_terrain_va_3lyr.fxc
+update/common/shaders/win32_30/gta_terrain_va_4lyr.fxc
+update/common/shaders/win32_30/gta_trees.fxc
+update/common/shaders/win32_30/gta_trees_extended.fxc
+update/common/shaders/win32_30/gta_vehicle_badges.fxc
+update/common/shaders/win32_30/gta_vehicle_basic.fxc
+update/common/shaders/win32_30/gta_vehicle_chrome.fxc
+update/common/shaders/win32_30/gta_vehicle_disc.fxc
+update/common/shaders/win32_30/gta_vehicle_generic.fxc
+update/common/shaders/win32_30/gta_vehicle_interior.fxc
+update/common/shaders/win32_30/gta_vehicle_interior2.fxc
+update/common/shaders/win32_30/gta_vehicle_licenseplate.fxc
+update/common/shaders/win32_30/gta_vehicle_licenseplate_ext.fxc
+update/common/shaders/win32_30/gta_vehicle_lightsemissive.fxc
+update/common/shaders/win32_30/gta_vehicle_mesh.fxc
+update/common/shaders/win32_30/gta_vehicle_paint1.fxc
+update/common/shaders/win32_30/gta_vehicle_paint2.fxc
+update/common/shaders/win32_30/gta_vehicle_paint3.fxc
+update/common/shaders/win32_30/gta_vehicle_rims1.fxc
+update/common/shaders/win32_30/gta_vehicle_rims2.fxc
+update/common/shaders/win32_30/gta_vehicle_rubber.fxc
+update/common/shaders/win32_30/gta_vehicle_shuts.fxc
+update/common/shaders/win32_30/gta_vehicle_tire.fxc
+update/common/shaders/win32_30/gta_vehicle_track.fxc
+update/common/shaders/win32_30/gta_vehicle_track2.fxc
+update/common/shaders/win32_30/gta_vehicle_vehglass.fxc
+update/common/shaders/win32_30/gta_wire.fxc
+update/common/shaders/win32_30/mirror.fxc
+update/common/shaders/win32_30/rage_atmoscatt_clouds.fxc
+update/common/shaders/win32_30/rage_billboard_nobump.fxc
+update/common/shaders/win32_30/rage_bink.fxc
+update/common/shaders/win32_30/rage_default.fxc
+update/common/shaders/win32_30/rage_fastmipmap.fxc
+update/common/shaders/win32_30/rage_im.fxc
+update/common/shaders/win32_30/rage_perlinnoise.fxc
+update/common/shaders/win32_30/rage_postfx.fxc
+update/common/shaders/win32_30/rmptfx_collision.fxc
+update/common/shaders/win32_30/rmptfx_default.fxc
+update/common/shaders/win32_30/rmptfx_litsprite.fxc
+update/common/shaders/win32_30/shadowSmartBlit.fxc
+update/common/shaders/win32_30/shadowZ.fxc
+update/common/shaders/win32_30/shadowZDir.fxc
+update/common/shaders/win32_30/water.fxc
+update/common/shaders/win32_30/waterTex.fxc
+update/common/text/american.gxt
+update/common/text/americanFF.gxt
+update/common/text/americanRR.gxt
+update/common/text/french.gxt
+update/common/text/frenchFF.gxt
+update/common/text/frenchRR.gxt
+update/common/text/german.gxt
+update/common/text/germanFF.gxt
+update/common/text/germanRR.gxt
+update/common/text/italian.gxt
+update/common/text/italianFF.gxt
+update/common/text/italianRR.gxt
+update/common/text/japanese.gxt
+update/common/text/japaneseFF.gxt
+update/common/text/japaneseRR.gxt
+update/common/text/russianFF.gxt
+update/common/text/russianRR.gxt
+update/common/text/spanish.gxt
+update/common/text/spanishCV.gxt
+update/common/text/spanishFF.gxt
+update/common/text/spanishRR.gxt
+update/pc/audio/config/CATEGORIES.DAT15
+update/pc/audio/config/CURVES.DAT12
+update/pc/audio/config/EFLC_SOUNDS.DAT15
+update/pc/audio/config/EFLC_SPEECH.DAT
+update/pc/audio/config/GAME.DAT16
+update/pc/audio/config/SOUNDS.DAT15
+update/pc/audio/config/eflc_GAME.DAT16
+update/pc/audio/config/rpf.xml
+update/pc/audio/config/speech.dat
+update/pc/audio/sfx/RADIO_RESTORATION.rpf
+update/pc/audio/sfx/resident.rpf
+update/pc/data/effects/gta_core.wpfl
+update/pc/data/effects/gtarainemitter.xml
+update/pc/data/halloween.dat
+update/pc/data/halloweenext.dat
+update/pc/data/maps/east/bronx_e2.ide
+update/pc/data/maps/east/bronx_e2.wpl
+update/pc/data/maps/east/brook_n.ide
+update/pc/data/maps/east/brook_s2.wpl
+update/pc/data/maps/east/brook_s3.ide
+update/pc/data/maps/east/brook_s3.wpl
+update/pc/data/maps/east/queens_e.ide
+update/pc/data/maps/east/queens_m.wpl
+update/pc/data/maps/east/queens_w.wpl
+update/pc/data/maps/east/queens_w2.ide
+update/pc/data/maps/east/queens_w2.wpl
+update/pc/data/maps/generic/procobj.ide
+update/pc/data/maps/interiors/generic/bars_1.ide
+update/pc/data/maps/interiors/generic/brownstones.ide
+update/pc/data/maps/interiors/generic/homes_2.ide
+update/pc/data/maps/interiors/generic/indust_1.ide
+update/pc/data/maps/interiors/generic/public_1.ide
+update/pc/data/maps/interiors/generic/public_2.ide
+update/pc/data/maps/interiors/generic/public_3.ide
+update/pc/data/maps/interiors/generic/retail_2.ide
+update/pc/data/maps/interiors/generic/retail_3.ide
+update/pc/data/maps/interiors/generic/retail_4.ide
+update/pc/data/maps/interiors/int_props/props_km.ide
+update/pc/data/maps/interiors/mission/level_1.ide
+update/pc/data/maps/interiors/mission/level_6.ide
+update/pc/data/maps/jersey/nj_04e.ide
+update/pc/data/maps/jersey/nj_docks.ide
+update/pc/data/maps/manhat/manhat01.ide
+update/pc/data/maps/manhat/manhat01.wpl
+update/pc/data/maps/manhat/manhat04.ide
+update/pc/data/maps/manhat/manhat05.ide
+update/pc/data/maps/manhat/manhat06.wpl
+update/pc/data/maps/manhat/manhat08.wpl
+update/pc/data/maps/manhat/manhat12.wpl
+update/pc/data/maps/props/lev_des/minigame.ide
+update/pc/data/maps/props/roadside/fences.ide
+update/pc/data/maps/props/roadside/lamppost.ide
+update/pc/data/maps/props/roadside/rubbish.ide
+update/pc/data/maps/props/roadside/works.ide
+update/pc/data/snow.dat
+update/pc/data/snowext.dat
+update/pc/data/timecyc.dat
+update/pc/data/timecycext.dat
+update/pc/data/timecyclemodifiers2.dat
+update/pc/data/timecyclemodifiers3.dat
+update/pc/data/timecyclemodifiersext.dat
+update/pc/models/cdimages/playerped.rpf
+update/pc/textures/binoculars.wtd
+update/pc/textures/buttons_360.wtd
+update/pc/textures/console_select_menu.wtd
+update/pc/textures/coronas.wtd
+update/pc/textures/fx_rain.wtd
+update/pc/textures/fxprojtex.wtd
+update/pc/textures/libertycityplates.wtd
+update/pc/textures/lights_occluders.wtd
+update/pc/textures/pdbstory.wtd
+update/pc/textures/policedb.wtd
+update/pc/textures/policedb2000.wtd
+update/pc/textures/radio_hud_colored.wtd
+update/pc/textures/radio_hud_colored_eflc.wtd
+update/pc/textures/radio_hud_noncolored.wtd
+update/pc/textures/radio_hud_noncolored_eflc.wtd
+update/pc/textures/skydome.wtd
+update/pc/textures/stipple.wtd
+update/pc/textures/title_no_site.wtd
+update/pc/textures/title_no_site_e1.wtd
+update/pc/textures/title_no_site_e2.wtd
+update/pc/textures/title_offline.wtd
+update/pc/textures/title_offline_de.wtd
+update/pc/textures/title_offline_e1_de.wtd
+update/pc/textures/title_offline_e1_en.wtd
+update/pc/textures/title_offline_e1_es.wtd
+update/pc/textures/title_offline_e1_fr.wtd
+update/pc/textures/title_offline_e1_it.wtd
+update/pc/textures/title_offline_e1_ja.wtd
+update/pc/textures/title_offline_e1_ru.wtd
+update/pc/textures/title_offline_e2_de.wtd
+update/pc/textures/title_offline_e2_en.wtd
+update/pc/textures/title_offline_e2_es.wtd
+update/pc/textures/title_offline_e2_fr.wtd
+update/pc/textures/title_offline_e2_it.wtd
+update/pc/textures/title_offline_e2_ja.wtd
+update/pc/textures/title_offline_e2_ru.wtd
+update/pc/textures/title_offline_en.wtd
+update/pc/textures/title_offline_es.wtd
+update/pc/textures/title_offline_fr.wtd
+update/pc/textures/title_offline_it.wtd
+update/pc/textures/title_offline_ja.wtd
+update/pc/textures/title_offline_ru.wtd
+update/update.txt
+vulkan.dll
+xlive.dll

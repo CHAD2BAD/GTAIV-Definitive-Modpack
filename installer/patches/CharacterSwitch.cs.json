@@ -1,0 +1,873 @@
+{
+"base": {
+"archive": "charswitch",
+"member": "scripts/CharacterSwitch.cs",
+"sha1": "f49df253ea5b1787815dfaebd3d0c71e7b8adb77"
+},
+"ops": [
+[
+0,
+1,
+[
+"// Character Switch 1.0.2 - port to GTA IV 1.0.8.0 (IV-SDK .NET script + CharacterSwitch.asi).\r\n",
+"// Original mod and all credit: nexusmods.com/gta4/mods/1799 (Complete Edition, ScriptHookDotNet). This file is made on your PC\r\n",
+"// by the GTAIV-Definitive-Modpack installer, from the original download plus a patch.\r\n"
+]
+],
+[
+11,
+13,
+[
+"using System.Numerics;\r\n",
+"using IVSDKDotNet;\r\n",
+"using N = IVSDKDotNet.Native.Natives;\r\n"
+]
+],
+[
+27,
+28,
+[]
+],
+[
+52,
+53,
+[
+"    readonly string dir, gameDir, logPath, pendingPath, testPath;\r\n"
+]
+],
+[
+54,
+56,
+[
+"    bool asiOk, padBroken;\r\n"
+]
+],
+[
+69,
+71,
+[
+"        string game = Path.GetDirectoryName(System.Diagnostics.Process.GetCurrentProcess().MainModule.FileName);\r\n",
+"        dir = Path.Combine(game, \"IVSDKDotNet\\\\scripts\\\\CharacterSwitch\"); gameDir = game;\r\n",
+"        try { Directory.CreateDirectory(dir); } catch { }\r\n"
+]
+],
+[
+73,
+74,
+[
+"        testPath = Path.Combine(game, \"switch_cs.txt\");\r\n",
+"        Tick += OnTick;\r\n",
+"    }\r\n",
+"    bool started;\r\n",
+"    void Start()\r\n",
+"    {\r\n",
+"        started = true;\r\n"
+]
+],
+[
+76,
+77,
+[
+"        try { asiOk = CS_Version() >= 2; } catch (Exception ex) { asiOk = false; asiWhy = \"Character Switch: CharacterSwitch.asi is not loaded. It belongs in the plugins folder.\"; Log(\"CharacterSwitch.asi missing: \" + ex.Message); }\r\n"
+]
+],
+[
+79,
+80,
+[]
+],
+[
+84,
+85,
+[
+"                asiWhy = stt == 1 ? \"Character Switch needs GTA IV 1.0.8.0 - this game is another version.\" : \"Character Switch could not start - see plugins\\\\CharacterSwitch.log.\";\r\n"
+]
+],
+[
+88,
+88,
+[
+"        if (asiOk) FixSoundShutdown();\r\n"
+]
+],
+[
+90,
+92,
+[]
+],
+[
+93,
+93,
+[
+"\r\n",
+"    // ------------------------------------------------------------------ 1.0.8.0 session end: a game bug that a switch runs into\r\n",
+"    // The game frees its collision-sound tables first and only then lets go of the sounds, which still write into those\r\n",
+"    // tables. With OpenPreCEPatch's NewMemorySystem that memory is really gone, so any session end (switch, save load)\r\n",
+"    // with such a sound playing could crash. Here the sounds are let go first; the game's own code then runs unchanged.\r\n",
+"    [DllImport(\"kernel32.dll\")] static extern IntPtr VirtualAlloc(IntPtr a, uint size, uint type, uint prot);\r\n",
+"    [DllImport(\"kernel32.dll\")] static extern bool VirtualProtect(IntPtr a, uint size, uint prot, out uint old);\r\n",
+"    [DllImport(\"kernel32.dll\")] static extern bool FlushInstructionCache(IntPtr proc, IntPtr a, uint size);\r\n",
+"    // Another 1.0.8.0 bug: when a session ends the game forgets the player without letting go of his face and clothes, so every\r\n",
+"    // save load or switch leaves one set of them in video memory for good (about 20 MB with a high resolution pack; after some\r\n",
+"    // fifteen loads there is no room left for the streets). What he wears is noted here, and once the next session runs it is\r\n",
+"    // given to the game's own clean-up routine - only if every piece is still exactly as it was noted.\r\n",
+"    [UnmanagedFunctionPointer(CallingConvention.ThisCall)] delegate void ThisFn(IntPtr self);\r\n",
+"    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate void PlainFn();\r\n",
+"    const string WornKey = \"CharacterSwitch.worn\"; const int WornN = 1 + 22 + 11;\r\n",
+"    bool wornErr, wornChecked, wornInit; int wornBase;\r\n",
+"    static int RI(int a) { return Marshal.ReadInt32(new IntPtr(a)); }\r\n",
+"    int WornDict(int slot)      // the texture dictionary in this slot, 0 if it is not one of the player's own\r\n",
+"    {\r\n",
+"        int pool = RI(0x12291E0 + wornBase); if (slot < 0 || slot >= RI(pool + 8) || (Marshal.ReadByte(new IntPtr(RI(pool + 4) + slot)) & 0x80) != 0) return 0;\r\n",
+"        int e = RI(pool) + slot * RI(pool + 12); return RI(e + 4) == 1 && RI(e + 8) == unchecked((int)0xBCF6E42C) ? RI(e) : 0;\r\n",
+"    }\r\n",
+"    void WornTick()\r\n",
+"    {\r\n",
+"        if (!wornInit)\r\n",
+"        {\r\n",
+"            int d = System.Diagnostics.Process.GetCurrentProcess().MainModule.BaseAddress.ToInt32() - 0x400000;\r\n",
+"            // the routine as it is in 1.0.8.0: sub esp,0xC / push ebp / push esi / mov edx,0x2EC\r\n",
+"            if (RI(0x96D110 + d) != 0x550CEC83 || RI(0x96D114 + d) != 0x02ECBA56) { wornErr = true; Log(\"old clothes: other code there, left alone\"); }\r\n",
+"            wornBase = d; wornInit = true;\r\n",
+"        }\r\n",
+"        if (wornErr) return;\r\n",
+"        if (N.IS_NETWORK_SESSION()) { AppDomain.CurrentDomain.SetData(WornKey, null); return; }\r\n",
+"        int ped = unchecked((int)IVPlayerInfo.FindThePlayerPed().ToUInt32()); if (ped == 0) return;\r\n",
+"        int w = RI(ped + 0xEA8); if (w == 0) return;\r\n",
+"        if (!wornChecked)\r\n",
+"        {\r\n",
+"            wornChecked = true;\r\n",
+"            int[] old = AppDomain.CurrentDomain.GetData(WornKey) as int[];\r\n",
+"            if (old != null && old.Length == WornN && old[0] != w) DropWorn(old);\r\n",
+"        }\r\n",
+"        int[] now = new int[WornN]; now[0] = w;\r\n",
+"        for (int i = 0; i < 22; i++) now[1 + i] = RI(w + i * 4);\r\n",
+"        for (int i = 0; i < 11; i++) now[23 + i] = now[12 + i] == -1 ? 0 : WornDict(now[12 + i]);\r\n",
+"        AppDomain.CurrentDomain.SetData(WornKey, now);\r\n",
+"    }\r\n",
+"    void DropWorn(int[] old)\r\n",
+"    {\r\n",
+"        AppDomain.CurrentDomain.SetData(WornKey, null);\r\n",
+"        IntPtr p = new IntPtr(old[0]); int n = 0;\r\n",
+"        if (IsBadReadPtr(p, 0x60)) return;\r\n",
+"        for (int i = 0; i < 22; i++) if (RI(old[0] + i * 4) != old[1 + i]) { Log(\"old clothes: already let go by the game\"); return; }\r\n",
+"        for (int i = 0; i < 11; i++)\r\n",
+"        {\r\n",
+"            int dr = old[1 + i], slot = old[12 + i];\r\n",
+"            if (slot != -1) { if (old[23 + i] == 0 || WornDict(slot) != old[23 + i]) { Log(\"old clothes: slot \" + slot + \" changed, left alone\"); return; } n++; }\r\n",
+"            if (dr != 0 && (IsBadReadPtr(new IntPtr(dr), 4) || RI(dr) != 0xDC445C + wornBase)) { Log(\"old clothes: model \" + i + \" changed, left alone\"); return; }\r\n",
+"        }\r\n",
+"        if (n == 0) return;\r\n",
+"        Marshal.WriteInt32(new IntPtr(old[0] + 0x58), 0);      // (its face animation table went with the session)\r\n",
+"        ((PlainFn)Marshal.GetDelegateForFunctionPointer(new IntPtr(0x46F0E0 + wornBase), typeof(PlainFn)))();      // what the game does first as well\r\n",
+"        ((ThisFn)Marshal.GetDelegateForFunctionPointer(new IntPtr(0x96D110 + wornBase), typeof(ThisFn)))(p);\r\n",
+"        Log(\"the last session's player clothes let go (\" + n + \" texture sets)\");\r\n",
+"    }\r\n",
+"    [DllImport(\"kernel32.dll\")] static extern bool IsBadReadPtr(IntPtr p, uint n);\r\n",
+"    // OpenPreCEPatch remembers which number a model name has and never forgets it, but the three stories number their models\r\n",
+"    // differently. After going from one story to another in one run it took the wrong model for the player, and the next\r\n",
+"    // cutscene crashed the game. Its list is emptied once at the start of each session; it fills itself again.\r\n",
+"    bool cacheDone;\r\n",
+"    void ForgetModelNumbers()\r\n",
+"    {\r\n",
+"        try\r\n",
+"        {\r\n",
+"            foreach (System.Diagnostics.ProcessModule m in System.Diagnostics.Process.GetCurrentProcess().Modules)\r\n",
+"            {\r\n",
+"                if (!m.ModuleName.Equals(\"IV.EFLC.OpenPreCEPatch.asi\", StringComparison.OrdinalIgnoreCase)) continue;\r\n",
+"                int b = m.BaseAddress.ToInt32(), size = m.ModuleMemorySize, at = 0, hits = 0;\r\n",
+"                byte[] code = new byte[Math.Min(size, 0x5D000)]; if (IsBadReadPtr(m.BaseAddress, (uint)code.Length)) return;\r\n",
+"                Marshal.Copy(m.BaseAddress, code, 0, code.Length);\r\n",
+"                // imul ebx,esi,9E3779B1h / shr ebx,16h / movq xmm0,[ebx*8+table]: 1024 entries of 8 bytes\r\n",
+"                byte[] sig = { 0x69, 0xDE, 0xB1, 0x79, 0x37, 0x9E, 0xC1, 0xEB, 0x16, 0xF3, 0x0F, 0x7E, 0x04, 0xDD };\r\n",
+"                for (int i = 0; i + 18 < code.Length; i++) { int j = 0; while (j < sig.Length && code[i + j] == sig[j]) j++; if (j == sig.Length) { hits++; at = BitConverter.ToInt32(code, i + j); } }\r\n",
+"                if (hits != 1 || at < b || at + 8192 > b + size) { Log(\"model numbers: other version of OpenPreCEPatch, left alone\"); return; }\r\n",
+"                Marshal.Copy(new byte[8192], 0, new IntPtr(at), 8192);\r\n",
+"                Log(\"model numbers of the last session forgotten\");\r\n",
+"            }\r\n",
+"        }\r\n",
+"        catch (Exception ex) { Log(\"model numbers: \" + ex.Message); }\r\n",
+"    }\r\n",
+"    void FixSoundShutdown()\r\n",
+"    {\r\n",
+"        try\r\n",
+"        {\r\n",
+"            int delta = System.Diagnostics.Process.GetCurrentProcess().MainModule.BaseAddress.ToInt32() - 0x400000;\r\n",
+"            int at = 0x7BA5D0 + delta, release = 0xD3A3D0 + delta, ent1 = 0x1151760 + delta, ent2 = 0x11587C0 + delta;\r\n",
+"            byte b0 = Marshal.ReadByte(new IntPtr(at));\r\n",
+"            if (b0 == 0xE9) return;      // done earlier in this run\r\n",
+"            if (b0 != 0xB9 || Marshal.ReadInt32(new IntPtr(at + 1)) != ent1 || Marshal.ReadByte(new IntPtr(at + 5)) != 0xE8\r\n",
+"                || Marshal.ReadByte(new IntPtr(release)) != 0x56 || Marshal.ReadInt32(new IntPtr(release + 1)) != unchecked((int)0x8166F18B)) { Log(\"sound shutdown fix: other code there, left alone\"); return; }\r\n",
+"            int m = VirtualAlloc(IntPtr.Zero, 64, 0x3000, 0x40).ToInt32(); if (m == 0) { Log(\"sound shutdown fix: no memory\"); return; }\r\n",
+"            MemoryStream ms = new MemoryStream(); BinaryWriter w = new BinaryWriter(ms);\r\n",
+"            w.Write((byte)0xB9); w.Write(ent1); w.Write((byte)0xE8); w.Write(release - (m + 10));      // mov ecx, collision sounds; call release\r\n",
+"            w.Write((byte)0xB9); w.Write(ent2); w.Write((byte)0xE8); w.Write(release - (m + 20));      // mov ecx, the second owner; call release\r\n",
+"            w.Write((byte)0xB9); w.Write(ent1); w.Write((byte)0xE9); w.Write((at + 5) - (m + 30));      // the replaced instruction; back\r\n",
+"            byte[] code = ms.ToArray(); Marshal.Copy(code, 0, new IntPtr(m), code.Length);\r\n",
+"            byte[] jmp = new byte[5]; jmp[0] = 0xE9; BitConverter.GetBytes(m - (at + 5)).CopyTo(jmp, 1);\r\n",
+"            uint old; if (!VirtualProtect(new IntPtr(at), 5, 0x40, out old)) { Log(\"sound shutdown fix: not writable\"); return; }\r\n",
+"            Marshal.Copy(jmp, 0, new IntPtr(at), 5); VirtualProtect(new IntPtr(at), 5, old, out old); FlushInstructionCache(new IntPtr(-1), new IntPtr(at), 5);\r\n",
+"            Log(\"sound shutdown fix in\");\r\n",
+"        }\r\n",
+"        catch (Exception ex) { Log(\"sound shutdown fix: \" + ex.Message); }\r\n",
+"    }\r\n",
+"\r\n",
+"    // ------------------------------------------------------------------ what ScriptHookDotNet's objects did, as plain calls\r\n",
+"    static int Plr() { return N.CONVERT_INT_TO_PLAYERINDEX(N.GET_PLAYER_ID()); }\r\n",
+"    static int Me() { int p; N.GET_PLAYER_CHAR(Plr(), out p); return p; }\r\n",
+"    static bool PedOk(int p) { return p != 0 && N.DOES_CHAR_EXIST(p); }\r\n",
+"    static bool CarOk(int v) { return v != 0 && N.DOES_VEHICLE_EXIST(v); }\r\n",
+"    static bool ObjOk(int o) { return o != 0 && N.DOES_OBJECT_EXIST(o); }\r\n",
+"    static bool Control { get { return N.IS_PLAYER_CONTROL_ON(Plr()); } set { N.SET_PLAYER_CONTROL(Plr(), value); } }\r\n",
+"    static uint Wanted() { uint w; N.STORE_WANTED_LEVEL(Plr(), out w); return w; }\r\n",
+"    static uint GameMs() { uint t; N.GET_GAME_TIMER(out t); return t; }\r\n",
+"    static Vector3 Pos(int p) { float x, y, z; N.GET_CHAR_COORDINATES(p, out x, out y, out z); return new Vector3(x, y, z); }\r\n",
+"    static void SetPos(int p, Vector3 v) { N.SET_CHAR_COORDINATES(p, v.X, v.Y, v.Z); }\r\n",
+"    static float HeadingOf(int p) { float h; N.GET_CHAR_HEADING(p, out h); return h; }\r\n",
+"    static int HealthOf(int p) { uint h; N.GET_CHAR_HEALTH(p, out h); return (int)h - 100; }\r\n",
+"    static int ArmourOf(int p) { uint a; N.GET_CHAR_ARMOUR(p, out a); return (int)a; }\r\n",
+"    static void LoadModel(int m) { if (N.HAS_MODEL_LOADED(m)) return; N.REQUEST_MODEL(m); N.LOAD_ALL_OBJECTS_NOW(); }\r\n",
+"    static int MakeCar(int m, Vector3 at) { LoadModel(m); if (!N.HAS_MODEL_LOADED(m)) return 0; int v; N.CREATE_CAR(m, at.X, at.Y, at.Z, out v, true); N.MARK_MODEL_AS_NO_LONGER_NEEDED(m); return v; }\r\n",
+"    static int MakeObject(int m, Vector3 at) { LoadModel(m); if (!N.HAS_MODEL_LOADED(m)) return 0; int o; N.CREATE_OBJECT(m, at.X, at.Y, at.Z, out o, true); N.MARK_MODEL_AS_NO_LONGER_NEEDED(m); return o; }\r\n"
+]
+],
+[
+99,
+100,
+[
+"        string p = Path.Combine(Path.GetDirectoryName(dir), \"CharacterSwitch.ini\");\r\n"
+]
+],
+[
+125,
+126,
+[
+"    string ProfileDir()\r\n"
+]
+],
+[
+127,
+128,
+[
+"        string root = Path.Combine(gameDir, \"Savefiles\\\\Rockstar Games\\\\GTA IV\\\\savegames\");\r\n"
+]
+],
+[
+156,
+157,
+[
+"        for (int i = 0; i <= 14; i++)      // (12 / 13 / 14: this version's autosaves of the three stories)\r\n"
+]
+],
+[
+171,
+175,
+[
+"        int p = Me(); Vector3 v = Pos(p);\r\n",
+"        int hh, mm, ww;\r\n",
+"        N.GET_TIME_OF_DAY(out hh, out mm); N.GET_CURRENT_WEATHER(out ww);\r\n",
+"        string s = string.Format(inv, \"{0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10}\\r\\n\", me, to, hh, mm, ww, spot.X, spot.Y, spot.Z, spotH, spotAct, rideNext ?? \"-\");\r\n"
+]
+],
+[
+177,
+178,
+[
+"        string pos = v.X.ToString(\"R\", inv) + \" \" + v.Y.ToString(\"R\", inv) + \" \" + v.Z.ToString(\"R\", inv) + \" \" + HeadingOf(p).ToString(\"R\", inv) + \" \" + HealthOf(p) + \" \" + ArmourOf(p);\r\n"
+]
+],
+[
+185,
+185,
+[
+"            if ((DateTime.Now - File.GetLastWriteTime(pendingPath)).TotalMinutes > 3) { Log(\"old pending switch dropped\"); File.Delete(pendingPath); return null; }      // (left by a game that was closed during a switch)\r\n"
+]
+],
+[
+244,
+244,
+[
+"        try { IVPhoneInfo ph = IVPhoneInfo.ThePhoneInfo; if (ph != null && ph.State > 1000 && ph.State < 2000 && ph.State != 1004) return \"phone out (\" + ph.State + \")\"; } catch { }      // the game's own phone (1000 = away, 1004 = a call ringing, phone not out yet)\r\n"
+]
+],
+[
+255,
+256,
+[
+"    int CurWeapon() { try { int w; N.GET_CURRENT_CHAR_WEAPON(Me(), out w); return w; } catch { return -1; } }\r\n"
+]
+],
+[
+259,
+278,
+[]
+],
+[
+281,
+282,
+[
+"        N.DRAW_RECT(x + w / 2f, y + h / 2f, w, h, r, g, b, a > 255 ? 255 : a);\r\n"
+]
+],
+[
+287,
+292,
+[
+"        N.SET_TEXT_FONT(6); N.SET_TEXT_SCALE(sc, sc);\r\n",
+"        N.SET_TEXT_COLOUR((uint)r, (uint)g, (uint)b, (uint)(a > 255 ? 255 : a)); N.SET_TEXT_CENTRE(centre);\r\n",
+"        N.SET_TEXT_DROPSHADOW(false, 0, 0, 0, 0); N.SET_TEXT_EDGE(false, 0, 0, 0, 0);\r\n",
+"        N.SET_TEXT_WRAP(0.0f, 1.0f);\r\n",
+"        N.DISPLAY_TEXT_WITH_LITERAL_STRING(x, y - capH * 0.19f, \"STRING\", s);\r\n"
+]
+],
+[
+295,
+318,
+[]
+],
+[
+319,
+323,
+[
+"    int NewCam() { int p; N.CREATE_CAM(14, out p); return p; }\r\n",
+"    void CamSet(int c, Vector3 pos, Vector3 rot, float fov) { N.SET_CAM_POS(c, pos.X, pos.Y, pos.Z); N.SET_CAM_ROT(c, rot.X, rot.Y, rot.Z); N.SET_CAM_FOV(c, fov); }\r\n",
+"    void CamOn(int c) { N.SET_CAM_ACTIVE(c, true); N.SET_CAM_PROPAGATE(c, true); N.ACTIVATE_SCRIPTED_CAMS(true, true); }\r\n",
+"    void CamOff() { if (cam != 0) { try { N.SET_CAM_ACTIVE(cam, false); N.SET_CAM_PROPAGATE(cam, false); N.ACTIVATE_SCRIPTED_CAMS(false, false); N.DESTROY_CAM(cam); } catch { } cam = 0; } }\r\n"
+]
+],
+[
+328,
+334,
+[
+"            int h; N.GET_GAME_CAM(out h); if (h == 0) return false;\r\n",
+"            float x, y, z; N.GET_CAM_POS(h, out x, out y, out z); pos = new Vector3(x, y, z);\r\n",
+"            float rx, ry, rz; N.GET_CAM_ROT(h, out rx, out ry, out rz); rot = new Vector3(rx, ry, rz);\r\n",
+"            N.GET_CAM_FOV(h, out fov);\r\n"
+]
+],
+[
+346,
+351,
+[
+"        if (me < 0 || me > 2) return \"not now\";\r\n",
+"        int p = Me();\r\n",
+"        if (!PedOk(p) || N.IS_CHAR_DEAD(p)) return \"not now\";\r\n",
+"        if (N.GET_MISSION_FLAG()) return \"can't switch during a mission\";\r\n",
+"        if (BlockWhenWanted && Wanted() > 0) return \"lose the cops first\";\r\n",
+"        if (!Control) return \"not now\";\r\n"
+]
+],
+[
+357,
+358,
+[
+"        if (!cacheDone) { cacheDone = true; ForgetModelNumbers(); }\r\n",
+"        try { if (asiOk) WornTick(); } catch (Exception ex) { if (!wornErr) { wornErr = true; Log(\"old clothes: \" + ex.Message); } }\r\n",
+"        try { if (!started) { if (!PedOk(Me())) return; Start(); } Frame(); }\r\n"
+]
+],
+[
+362,
+363,
+[
+"        try { N.SET_TIME_SCALE(1.0f); } catch { }\r\n"
+]
+],
+[
+364,
+365,
+[
+"        try { Control = true; N.DISPLAY_HUD(true); N.DISPLAY_RADAR(true); } catch { }\r\n"
+]
+],
+[
+370,
+371,
+[
+"        now = GameMs() / 1000.0;      // pauses with the game\r\n"
+]
+],
+[
+373,
+374,
+[]
+],
+[
+380,
+381,
+[
+"        if (hideHud) { N.HIDE_HUD_AND_RADAR_THIS_FRAME(); if (st != St.Idle && st != St.Picker) N.CLEAR_HELP(); }\r\n"
+]
+],
+[
+397,
+399,
+[
+"                    N.DISABLE_PLAYER_LOCKON(Plr(), true);\r\n",
+"                    if (pickWeapon >= 0) { int w = CurWeapon(); if (w >= 0 && w != pickWeapon) { N.SET_CURRENT_CHAR_WEAPON(Me(), pickWeapon, true); Log(\"picker: weapon \" + w + \" back to \" + pickWeapon); } }\r\n"
+]
+],
+[
+403,
+404,
+[
+"                        N.SET_TIME_SCALE(1.0f);\r\n"
+]
+],
+[
+448,
+450,
+[
+"        if (driveHold && st == St.Idle && (DriveInput() || !N.IS_CHAR_IN_ANY_CAR(Me()))) { driveHold = false; N.CLEAR_CHAR_TASKS(Me()); if (CarOk(actCar)) N.MARK_CAR_AS_NO_LONGER_NEEDED(actCar); }\r\n",
+"        if (propUntil > 0 && st == St.Idle && real > propUntil) { propUntil = 0; try { N.CLEAR_CHAR_TASKS(Me()); } catch { } DropProp(); }\r\n"
+]
+],
+[
+474,
+475,
+[
+"        try { N.PRINT_STRING_WITH_LITERAL_STRING_NOW(\"STRING\", asiWhy, 7000, true); } catch { }\r\n"
+]
+],
+[
+476,
+477,
+[
+"    void Say(string s) { msg = s; msgUntil = GameMs() / 1000.0 + 3.0; Log(\"msg: \" + s); }\r\n"
+]
+],
+[
+482,
+483,
+[
+"        N.SET_TIME_SCALE(PickerSlowMo);\r\n"
+]
+],
+[
+486,
+489,
+[
+"            int pp = Me(); Vector3 gp0, gr0; float gf0;\r\n",
+"            if (!GameCam(out gp0, out gr0, out gf0)) gr0 = new Vector3(-10, 0, HeadingOf(pp));\r\n",
+"            camTo = Pos(pp) + new Vector3(0, 0, SkyHeight); rotTo = new Vector3(-89.5f, 0, gr0.Z); fovTo = 50f;\r\n"
+]
+],
+[
+499,
+500,
+[
+"        int p = Me();\r\n"
+]
+],
+[
+509,
+510,
+[
+"        try { CS_Preload(rideNext != null ? N.GET_HASH_KEY(rideNext) : 0, pr != null ? N.GET_HASH_KEY(pr) : 0, an ?? \"\"); } catch (Exception ex) { Log(\"preload: \" + ex.Message); }\r\n"
+]
+],
+[
+523,
+526,
+[
+"            if (driveHold) { driveHold = false; N.CLEAR_CHAR_TASKS(p); }\r\n",
+"            if (CarOk(actCar)) N.MARK_CAR_AS_NO_LONGER_NEEDED(actCar);\r\n",
+"            actCar = 0; propUntil = 0; DropProp();\r\n"
+]
+],
+[
+530,
+532,
+[
+"        if (!GameCam(out gp, out gr, out gf)) { gr = new Vector3(-10, 0, HeadingOf(p)); }\r\n",
+"        if (cam == 0) { camTo = Pos(p) + new Vector3(0, 0, SkyHeight); rotTo = new Vector3(-89.5f, 0, gr.Z); fovTo = 50f; camCut = false; }      // (no picker: cut at the white peak)\r\n"
+]
+],
+[
+533,
+535,
+[
+"        Control = false;\r\n",
+"        N.DISPLAY_HUD(false); N.DISPLAY_RADAR(false);\r\n"
+]
+],
+[
+559,
+560,
+[
+"    int prop; int propFx; int propObj;\r\n"
+]
+],
+[
+562,
+563,
+[
+"    Act act; int actCar; string actSet, actClip; bool actAnimOn;\r\n"
+]
+],
+[
+575,
+577,
+[
+"        N.REQUEST_COLLISION_AT_POSN(node.X, node.Y, node.Z);\r\n",
+"        N.LOAD_SCENE(node.X, node.Y, node.Z);\r\n"
+]
+],
+[
+583,
+584,
+[
+"    void StartScene(int p)\r\n"
+]
+],
+[
+589,
+593,
+[
+"        float off = (Pos(p) - node).Length();\r\n",
+"        N.REQUEST_COLLISION_AT_POSN(node.X, node.Y, node.Z);\r\n",
+"        SetPos(p, node + new Vector3(0, 0, 1f)); N.SET_CHAR_HEADING(p, hdg);\r\n",
+"        N.FREEZE_CHAR_POSITION(p, true);\r\n"
+]
+],
+[
+598,
+600,
+[
+"            if (arr.ride != null && N.IS_MODEL_IN_CDIMAGE(N.GET_HASH_KEY(arr.ride))) rideName = arr.ride;\r\n",
+"            for (int t = 0; t < list.Length && rideName == null; t++) { string n = list[(rng.Next(list.Length) + t) % list.Length]; if (N.IS_MODEL_IN_CDIMAGE(N.GET_HASH_KEY(n))) rideName = n; }\r\n"
+]
+],
+[
+601,
+602,
+[
+"            else { bool inMem = N.HAS_MODEL_LOADED(N.GET_HASH_KEY(rideName)); N.REQUEST_MODEL(N.GET_HASH_KEY(rideName)); Log(\"ride \" + rideName + (inMem ? \" already in memory\" : \" requested now\")); }\r\n"
+]
+],
+[
+611,
+613,
+[
+"        if (actSet != null) N.REQUEST_ANIMS(actSet);\r\n",
+"        if (propName != null) N.REQUEST_MODEL(N.GET_HASH_KEY(propName));\r\n"
+]
+],
+[
+615,
+616,
+[
+"    bool FinishScene(int p)\r\n"
+]
+],
+[
+621,
+624,
+[
+"            float g; N.GET_GROUND_Z_FOR_3D_COORD(sceneNode.X, sceneNode.Y, sceneNode.Z + 4f, out g);\r\n"
+]
+],
+[
+625,
+626,
+[
+"            else if (el < 4.0) { N.REQUEST_COLLISION_AT_POSN(sceneNode.X, sceneNode.Y, sceneNode.Z); return false; }\r\n"
+]
+],
+[
+627,
+629,
+[
+"        bool models = (rideName == null || N.HAS_MODEL_LOADED(N.GET_HASH_KEY(rideName)))\r\n",
+"                   && (propName == null || N.HAS_MODEL_LOADED(N.GET_HASH_KEY(propName)));\r\n"
+]
+],
+[
+630,
+631,
+[
+"        N.FREEZE_CHAR_POSITION(p, false);\r\n"
+]
+],
+[
+634,
+639,
+[
+"            float nx, ny, nz, nh; N.GET_CLOSEST_CAR_NODE_WITH_HEADING(node.X, node.Y, node.Z, out nx, out ny, out nz, out nh);\r\n",
+"            Vector3 rn = new Vector3(nx, ny, nz);\r\n",
+"            if (rn != Vector3.Zero && (rn - node).Length() < 40f) { node = rn; hdg = nh; }\r\n",
+"            SetPos(p, node + new Vector3(0, 0, 3f));      // out of the car's way while it appears\r\n"
+]
+],
+[
+643,
+644,
+[
+"            float sx, sy, sz;\r\n"
+]
+],
+[
+645,
+648,
+[
+"            bool ok = N.GET_SAFE_POSITION_FOR_CHAR(side.X, side.Y, side.Z + 1f, true, out sx, out sy, out sz);\r\n",
+"            Vector3 at = ok ? new Vector3(sx, sy, sz) : node;\r\n",
+"            SetPos(p, at); N.SET_CHAR_HEADING(p, hdg + (float)(rng.NextDouble() * 120 - 60));\r\n"
+]
+],
+[
+649,
+651,
+[
+"        if (act == Act.Walk) N._TASK_WANDER_STANDARD(p);\r\n",
+"        else if (act == Act.Phone) N._TASK_USE_MOBILE_PHONE_TIMED(p, 9000);\r\n"
+]
+],
+[
+656,
+657,
+[
+"    void HandProp(int p, string model, float x, float y, float z, float rx, float ry, float rz, bool smoke)\r\n"
+]
+],
+[
+660,
+664,
+[
+"            int h = N.GET_HASH_KEY(model);\r\n",
+"            if (!N.HAS_MODEL_LOADED(h)) { Log(\"prop \" + model + \" not loaded in time\"); return; }\r\n",
+"            int ob = MakeObject(h, Pos(p) + new Vector3(0f, 0f, -10f));\r\n",
+"            if (!ObjOk(ob)) { Log(\"prop \" + model + \" not created\"); return; }\r\n"
+]
+],
+[
+665,
+669,
+[
+"            N.ATTACH_OBJECT_TO_PED(propObj, p, 1232, x, y, z, rx * (float)Math.PI / 180f, ry * (float)Math.PI / 180f, rz * (float)Math.PI / 180f, 0);\r\n",
+"            N.SET_OBJECT_COLLISION(propObj, false);\r\n",
+"            if (smoke) propFx = N.START_PTFX_ON_OBJ(\"ambient_cig_smoke\", propObj, 0.04f, 0f, 0f, 0f, 0f, 0f, 1.0f);\r\n",
+"            N.MARK_MODEL_AS_NO_LONGER_NEEDED(h);\r\n"
+]
+],
+[
+675,
+678,
+[
+"        try { if (propFx != 0) N.STOP_PTFX(propFx); } catch { }\r\n",
+"        try { if (ObjOk(propObj)) { N.DETACH_OBJECT(propObj, true); N.DELETE_OBJECT(ref propObj); } } catch { }\r\n",
+"        propObj = 0;\r\n"
+]
+],
+[
+680,
+681,
+[
+"    void SceneTick(int p)       // starts the clip once its set is in memory\r\n"
+]
+],
+[
+683,
+685,
+[
+"        if (!N.HAVE_ANIMS_LOADED(actSet)) { N.REQUEST_ANIMS(actSet); return; }\r\n",
+"        try { N._TASK_PLAY_ANIM(p, actClip, actSet, 8.0f, 1, 0, 0, 0, -1); actAnimOn = true; }\r\n"
+]
+],
+[
+687,
+688,
+[
+"    bool SpawnRide(int p, Vector3 node, float hdg)\r\n"
+]
+],
+[
+693,
+700,
+[
+"            int m = N.GET_HASH_KEY(name);\r\n",
+"            if (!N.IS_MODEL_IN_CDIMAGE(m)) continue;\r\n",
+"            int v = MakeCar(m, node + new Vector3(0, 0, 0.5f));\r\n",
+"            if (!CarOk(v)) continue;\r\n",
+"            N.SET_CAR_HEADING(v, hdg); if (N.IS_CHAR_IN_ANY_CAR(p)) N.WARP_CHAR_FROM_CAR_TO_CAR(p, v, 0); else N.WARP_CHAR_INTO_CAR(p, v);\r\n",
+"            N.SET_CAR_FORWARD_SPEED(v, 11f);\r\n",
+"            N._TASK_CAR_DRIVE_WANDER(p, v, 13f, 2);\r\n"
+]
+],
+[
+711,
+712,
+[
+"    void SceneHandback(int p)       // control back: the car keeps rolling; a clip and its prop stay a few seconds\r\n"
+]
+],
+[
+714,
+715,
+[
+"        else if (act == Act.Walk || act == Act.Phone) N.CLEAR_CHAR_TASKS(p);\r\n"
+]
+],
+[
+716,
+717,
+[
+"        if (!driveHold && CarOk(actCar)) N.MARK_CAR_AS_NO_LONGER_NEEDED(actCar);\r\n"
+]
+],
+[
+724,
+726,
+[
+"        int p = Me();\r\n",
+"        if (!PedOk(p)) return;\r\n"
+]
+],
+[
+729,
+732,
+[
+"            Control = false;\r\n",
+"            N.DISPLAY_HUD(false); N.DISPLAY_RADAR(false);\r\n",
+"            try { N.DO_SCREEN_FADE_IN_UNHACKED(0); } catch { }      // the game's own fade-in after a load: done at once (under the still)\r\n"
+]
+],
+[
+735,
+737,
+[
+"                N.SET_TIME_OF_DAY((uint)h, (uint)m);\r\n",
+"                if (arr.weather >= 0) { N.FORCE_WEATHER_NOW((uint)arr.weather); weatherHeld = true; }\r\n"
+]
+],
+[
+739,
+741,
+[
+"            Vector3 c = sceneReady ? Pos(p) : sceneNode;\r\n",
+"            cam = NewCam(); rotTo = new Vector3(-89.5f, 0, arr.haveSpot ? arr.spotH : HeadingOf(p));\r\n"
+]
+],
+[
+746,
+746,
+[
+"        HoldArrival();\r\n"
+]
+],
+[
+750,
+751,
+[
+"        if (arrStep == 0) { if (!ready) return; arrStep = 1; tCam = real; camPos = Pos(p) + new Vector3(0, 0, ArriveHeight); CamSet(cam, camPos, rotTo, ArriveFov); return; }\r\n"
+]
+],
+[
+756,
+756,
+[
+"    // this script runs from the session's very first frame (ScriptHookDotNet's started seconds later), so the story's own\r\n",
+"    // start-up script still comes after it with its fade-in and hands control back: both are taken back as they come\r\n",
+"    void HoldArrival()\r\n",
+"    {\r\n",
+"        try { if (N.IS_SCREEN_FADED_OUT() || N.IS_SCREEN_FADING_IN() || N.IS_SCREEN_FADING_OUT()) { N.DO_SCREEN_FADE_IN_UNHACKED(0); if (!fadeSeen) { fadeSeen = true; Log(\"the game's own fade cancelled\"); } } } catch { }\r\n",
+"        if (st == St.Arrive && Control) Control = false;\r\n",
+"        try { N.DISPLAY_HUD(false); N.DISPLAY_RADAR(false); } catch { }      // (the start-up script turns them on again too)\r\n",
+"        SkipLoadFade();\r\n",
+"        HoldCam();\r\n",
+"    }\r\n",
+"    // the same start-up script also drops every scripted camera: ours is put back (or made again) until the dive lets go of it\r\n",
+"    int camLost;\r\n",
+"    void HoldCam()\r\n",
+"    {\r\n",
+"        if (cam == 0) return;\r\n",
+"        try\r\n",
+"        {\r\n",
+"            bool there = N.DOES_CAM_EXIST(cam), on = there && N.IS_CAM_ACTIVE(cam) && N.IS_CAM_PROPAGATING(cam);\r\n",
+"            if (!there) { int old = cam; cam = NewCam(); CamSet(cam, arrStep == 0 ? Pos(Me()) + new Vector3(0, 0, ArriveHeight) : camPos, rotTo, ArriveFov); Log(\"camera \" + old + \" was gone, made again as \" + cam); }\r\n",
+"            else if (!on && camLost++ == 0) Log(\"camera had been switched off, back on\");\r\n",
+"            CamOn(cam);\r\n",
+"        }\r\n",
+"        catch { }\r\n",
+"    }\r\n",
+"    // LibertyTweaks covers the first seconds of every session with its own fade from black (\"Loading Fade In\"): kept for a\r\n",
+"    // normal load, skipped while a switch arrives. Only its \"still to do / running\" flags are cleared, its setting is not touched.\r\n",
+"    System.Reflection.FieldInfo[] ltFade;\r\n",
+"    // LibertyTweaks also puts him back into the vehicle he was saved in, at the place he was saved (its first tick, which comes\r\n",
+"    // after this one): on a switch he has moved on, so only that \"was sitting in it\" mark is cleared, in memory; the vehicle\r\n",
+"    // itself still comes back where he left it, and a normal load still seats him.\r\n",
+"    bool seatDone;\r\n",
+"    void SkipSavedSeat()\r\n",
+"    {\r\n",
+"        if (seatDone) return; seatDone = true;\r\n",
+"        try\r\n",
+"        {\r\n",
+"            var any = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;\r\n",
+"            foreach (var a in AppDomain.CurrentDomain.GetAssemblies())\r\n",
+"            {\r\n",
+"                if (!a.GetName().Name.StartsWith(\"LibertyTweaks\", StringComparison.OrdinalIgnoreCase)) continue;\r\n",
+"                Type t = a.GetType(\"LibertyTweaks.Main\", false); if (t == null) continue;\r\n",
+"                var f = t.GetField(\"saveGame\", any); object sg = f == null ? null : f.GetValue(null); if (sg == null) continue;\r\n",
+"                var get = sg.GetType().GetMethod(\"GetBoolean\", any); var set = sg.GetType().GetMethod(\"SetBoolean\", any); if (get == null || set == null) continue;\r\n",
+"                var keys = new System.Collections.Generic.List<string>(); keys.Add(\"BasicVehicleSavedInCar\"); keys.Add(\"TrackedVehicleSavedInCar\"); for (int i = 1; i < 20; i++) keys.Add(\"TrackedVehicle_\" + i + \"SavedInCar\");\r\n",
+"                foreach (string k in keys) if ((bool)get.Invoke(sg, new object[] { k, false })) { set.Invoke(sg, new object[] { k, false }); Log(\"LibertyTweaks' \" + k + \" cleared for this arrival\"); }\r\n",
+"            }\r\n",
+"        }\r\n",
+"        catch (Exception ex) { Log(\"LibertyTweaks' saved seat: \" + ex.Message); }\r\n",
+"    }\r\n",
+"    void SkipLoadFade()\r\n",
+"    {\r\n",
+"        SkipSavedSeat();\r\n",
+"        try\r\n",
+"        {\r\n",
+"            if (ltFade == null)\r\n",
+"            {\r\n",
+"                var l = new System.Collections.Generic.List<System.Reflection.FieldInfo>();\r\n",
+"                foreach (var a in AppDomain.CurrentDomain.GetAssemblies())\r\n",
+"                {\r\n",
+"                    if (!a.GetName().Name.StartsWith(\"LibertyTweaks\", StringComparison.OrdinalIgnoreCase)) continue;\r\n",
+"                    Type t = a.GetType(\"LibertyTweaks.LoadingFadeIn\", false); if (t == null) continue;\r\n",
+"                    foreach (string n in new string[] { \"_firstFrame\", \"_loadingActive\", \"_fadeActive\" })\r\n",
+"                    { var f = t.GetField(n, System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public); if (f != null && f.FieldType == typeof(bool)) l.Add(f); }\r\n",
+"                }\r\n",
+"                ltFade = l.ToArray(); Log(\"LibertyTweaks' loading fade: \" + l.Count + \" flag(s) found\");\r\n",
+"            }\r\n",
+"            foreach (var f in ltFade) if ((bool)f.GetValue(null))\r\n",
+"            {\r\n",
+"                f.SetValue(null, false); Log(\"LibertyTweaks' loading fade skipped (\" + f.Name + \")\");\r\n",
+"                if (f.Name == \"_loadingActive\") N.FORCE_LOADING_SCREEN(false);\r\n",
+"            }\r\n",
+"        }\r\n",
+"        catch (Exception ex) { if (ltFade == null) { ltFade = new System.Reflection.FieldInfo[0]; Log(\"LibertyTweaks' loading fade: \" + ex.Message); } }\r\n",
+"    }\r\n",
+"    bool fadeSeen;\r\n"
+]
+],
+[
+761,
+762,
+[
+"        HoldArrival();\r\n",
+"        SceneTick(Me());\r\n"
+]
+],
+[
+766,
+767,
+[
+"        try { N.SET_CAM_BEHIND_PED(Me()); } catch { }\r\n"
+]
+],
+[
+768,
+772,
+[
+"        Control = true;\r\n",
+"        N.DISPLAY_HUD(true); N.DISPLAY_RADAR(true);\r\n",
+"        SceneHandback(Me());\r\n",
+"        if (weatherHeld) { N.RELEASE_WEATHER(); weatherHeld = false; }\r\n"
+]
+]
+],
+"sha1": "3769461fd3d3d25f4f7f45262cf39f1c00f0cc61"
+}

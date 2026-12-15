@@ -1,0 +1,39 @@
+{
+"base": {
+"archive": "pack",
+"member": "update/common/data/WeaponInfo.xml",
+"sha1": "090bf433389d0303160896064e0cd6054ffdfdd4"
+},
+"ops": [
+[
+386,
+387,
+[
+"\t\t\t<anim group=\"gun@m4\"/>\r\n"
+]
+],
+[
+424,
+425,
+[
+"\t\t\t<anim group=\"gun@psg\"/>\r\n"
+]
+],
+[
+457,
+458,
+[
+"\t\t\t<anim group=\"gun@m40\"/>\r\n"
+]
+],
+[
+682,
+682,
+[
+"\t<!-- DSR-1 SNIPER RIFLE -->\r\n",
+"\r\n"
+]
+]
+],
+"sha1": "10b11db194b0d73efa0f1734590bc6e840cf8e4e"
+}
