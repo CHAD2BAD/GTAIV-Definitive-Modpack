@@ -4,7 +4,7 @@ GTA IV, The Lost and Damned and The Ballad of Gay Tony, set up the way they dese
 
 - **Downgraded to 1.0.8.0** with every cut radio song back.
 - Built on Gillian's **Vanilla+** archive: FusionFix, DXVK, Liberty Tweaks, Potential Grim, restored pedestrians and props, and much more.
-- **18 extra mods** on top: HD characters, Solitude lighting, animated weapons, better car handling, console HUD, HD loading screens, Beta Radio, the full-length TV shows, Discord status, and a GTA 6-style **Character Switch** between Niko, Johnny and Luis.
+- **15 extra mods** on top: HD characters, Solitude lighting, animated weapons, better car handling, console HUD, HD loading screens, Beta Radio, the full-length TV shows, Discord status, and a GTA 6-style **Character Switch** between Niko, Johnny and Luis.
 - Every overlap between those mods merged by hand, with the crashes found during long play sessions fixed.
 
 The installer does all of it in **one click**, then checks every file it wrote against the tested setup.
