@@ -184,9 +184,10 @@ Quick save is **F5** (Liberty Tweaks).
 
 ## Character Switch
 
-Switch between **Niko (GTA IV)**, **Johnny (TLAD)** and **Luis (TBoGT)** at any moment, GTA V-style.
+Switch between **Niko (GTA IV)**, **Johnny (TLAD)** and **Luis (TBoGT)** at any moment, GTA V-style. Each character keeps his own story, money, weapons and progress.
 
-![The Character Switch wheel: hold Left Alt, pick Niko, Johnny or Luis, let go](docs/screenshots/character-switch.jpg) Each character keeps his own story, money, weapons and progress.
+![The Character Switch wheel: hold Left Alt, pick Niko, Johnny or Luis, let go](docs/screenshots/character-switch.jpg)
+
 
 - **Hold Left Alt** (keyboard) or **D-pad Down** (controller) to open the switch wheel.
 - Each character is saved into his own slot when you switch away: **slots 10, 11 and 12** of the load menu (files `SGTA409/410/411`). Don't overwrite those slots by hand.
