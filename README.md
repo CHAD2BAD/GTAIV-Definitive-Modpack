@@ -22,13 +22,14 @@ The installer does all of it in **one click**, then checks every file it wrote a
 5. [About the downgrade](#about-the-downgrade)
 6. [About the radio (and TV)](#about-the-radio-and-tv)
 7. [Character Switch](#character-switch)
-8. [Merges and fixes made by this modpack](#merges-and-fixes-made-by-this-modpack)
-9. [Known issues](#known-issues)
-10. [Optional tweaks](#optional-tweaks)
-11. [Uninstall](#uninstall)
-12. [Troubleshooting](#troubleshooting)
-13. [Manual install](#manual-install)
-14. [Credits and licence](#credits-and-licence)
+8. [Mission checklist: all three stories in order](#mission-checklist-all-three-stories-in-order)
+9. [Merges and fixes made by this modpack](#merges-and-fixes-made-by-this-modpack)
+10. [Known issues](#known-issues)
+11. [Optional tweaks](#optional-tweaks)
+12. [Uninstall](#uninstall)
+13. [Troubleshooting](#troubleshooting)
+14. [Manual install](#manual-install)
+15. [Credits and licence](#credits-and-licence)
 
 ---
 
@@ -191,6 +192,20 @@ The port also fixes three crashes and leaks found while testing, and speeds swit
 All credit for Character Switch goes to its author (Nexus mod 1799). This repository holds only the changes, as a patch.
 
 ---
+
+## Mission checklist: all three stories in order
+
+GTA IV, The Lost and Damned and The Ballad of Gay Tony take place at the same time in the same city, and their stories cross several times. With Character Switch you can play them **as one story in chronological order**. The checklist lists all **136 story missions** in that order, with who to play as and who gives each mission.
+
+**Open it: https://chad2bad.github.io/GTAIV-Definitive-Modpack/checklist/** (works on a phone; add it to your home screen).
+
+- The top of the page always shows **the next mission**, who to play it as, and who gives it, in that character's colour. **Mark done** ticks it off.
+- Filter by **Niko**, **Johnny** or **Luis**, hide finished missions, and undo any tick.
+- **Catch up** ticks everything before a chosen mission, if you're already part way through.
+- Crossover missions (the same event seen by two characters) are marked.
+- Ticks are saved **in that browser only**: no account, nothing sent anywhere. Use the same browser on the same device each time.
+
+Without internet, open `checklist/index.html` from this repository in any browser.
 
 ## Merges and fixes made by this modpack
 

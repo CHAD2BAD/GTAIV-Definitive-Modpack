@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA 4 mission checklist</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15161a);--ink:light-dark(#17181c,#f1f1f3);--dim:light-dark(#5a5d66,#a9acb6);--line:light-dark(#dfe0e4,#30323a);--niko:#2b5a7a;--johnny:#98291d;--luis:#c41c6c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+button,select{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:44px;border-radius:6px;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.w{max-width:760px;margin:auto;padding-inline:16px}
+.niko{--c:var(--niko)}.johnny{--c:var(--johnny)}.luis{--c:var(--luis)}.all{--c:light-dark(#17181c,#4a4d58)}
+#top{background:var(--c);color:#fff;position:relative;overflow:hidden;transition:background .3s}
+#top :focus-visible{outline-color:#fff}
+#top svg{position:absolute;inset:auto 0 0;width:100%;height:190px;display:block}
+#top .w{position:relative;padding-block:18px 24px}
+h1{font-size:16px;font-weight:600}
+#who{margin-top:26px;font-size:18px;font-weight:500}
+#name{font:800 clamp(36px,10vw,52px)/1.05 "Big Shoulders Display",Impact,sans-serif;margin:4px 0 8px;min-height:2.1em;display:flex;align-items:flex-end;text-wrap:balance}
+#from{font-size:18px;min-height:1.45em}
+.act{display:flex;gap:10px;margin:20px 0 22px;flex-wrap:wrap}
+#tick{background:#fff;color:#17181c;border:0;padding:0 24px;min-height:52px;font-size:18px}
+#find{background:rgb(0 0 0/.35);color:#fff;border:1px solid rgb(255 255 255/.6);padding:0 18px;min-height:52px}
+.bar{height:10px;background:rgb(0 0 0/.45);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.sum{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-weight:500}
+#tools{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+#tools .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:8px}
+#tools button{background:none;color:var(--ink);border:1px solid var(--line);padding:4px 2px;font-size:15px}
+#tools button small{display:block;font-size:13px;font-weight:500;color:var(--dim)}
+#tools button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+#tools button[aria-pressed=true] small{color:#fff}
+.hide{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;cursor:pointer}
+.hide input{width:22px;height:22px;accent-color:var(--niko)}
+h2{font:800 34px/1.05 "Big Shoulders Display",Impact,sans-serif;margin:26px 0 12px}
+h3{background:var(--c);color:#fff;font-size:16px;font-weight:600;padding:7px 12px;border-radius:6px;margin-top:14px}
+.m{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:58px;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.m input{appearance:none;-webkit-appearance:none;margin:0;width:28px;height:28px;border:2px solid var(--dim);border-radius:6px;display:grid;place-items:center;cursor:pointer}
+.m input:checked{background:var(--c);border-color:var(--c)}
+.m input:checked::after{content:"";width:7px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.m b{display:block;font-weight:600;font-size:17px;line-height:1.25}
+.m small,.m em{font-size:14px;color:var(--dim);font-style:normal}
+.m em{color:var(--ink);font-weight:600;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.m.done b{text-decoration:line-through;color:var(--dim);font-weight:500}
+.m.next{background:color-mix(in srgb,var(--c) 14%,transparent)}
+[hidden]{display:none!important}
+#more{margin:40px 0 0;border-top:1px solid var(--line);padding-block:22px 110px}
+#more p{color:var(--dim);margin:4px 0 12px;max-width:60ch}
+#more label,#more strong{font-weight:600;display:block}
+#more select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--dim);padding:0 10px}
+.b{background:none;color:var(--ink);border:1px solid var(--dim);padding:0 18px;margin:10px 8px 24px 0}
+#toast{position:fixed;inset:auto 12px 16px;max-width:520px;margin:auto;background:#17181c;color:#fff;border:1px solid #4a4d58;border-radius:8px;padding:6px 6px 6px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:3}
+#toast button{background:#fff;color:#17181c;border:0;padding:0 18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header id="top" class="niko">
+<svg viewBox="0 0 800 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#fff" opacity=".1" d="M0 190V96h38V70h44v34h30V48h14V30h6v18h14v60h36V82h50v30h34V58h40v42h28V20h10V0h6v20h10v84h40V66h46v40h36V44h44v60h34V78h46v28h30V54h16V34h6v20h16v54h42V86h38v104z"/>
+<path fill="#000" opacity=".22" d="M0 190v-58h52v-30h46v38h40v-54h38v60h54v-34h42v28h36V92h50v48h44v-26h52v32h40V98h46v46h52v-30h44v22h40v-34h52v40h72v48z"/>
+<g fill="none" stroke="#000" opacity=".5"><path stroke-width="10" d="M230 190V84M250 190V84M550 190V84M570 190V84M225 88h30M545 88h30M225 122h30M545 122h30"/><path stroke-width="4" d="M0 160Q150 150 240 86Q400 226 560 86Q650 150 800 160"/><path stroke-width="8" d="M0 168H800"/><path stroke-width="2" d="M60 157v11M110 146v22M160 130v38M200 112v56M280 116v52M320 139v29M360 152v16M440 152v16M480 139v29M520 116v52M600 112v56M640 130v38M690 146v22M740 157v11"/></g>
+</svg>
+<div class="w"><h1>GTA 4 mission checklist</h1>
+<p id="who">Play as Niko</p><p id="name">The Cousins Bellic</p><p id="from">Given by Roman</p>
+<div class="act"><button id="tick">Mark done</button><button id="find">Show in list</button></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="sum"><span id="count">0 of 136 done</span><span id="save" role="status">Loading…</span></div></div>
+</header>
+<nav id="tools" aria-label="Filter by character"><div class="w" id="chips"></div></nav>
+<main class="w">
+<label class="hide"><input type="checkbox" id="hide">Hide finished missions</label>
+<div id="list"></div>
+<section id="more">
+<label for="upto">Already part-way through?</label>
+<p>Pick the mission you're about to play. Everything before it gets ticked off.</p>
+<select id="upto"></select><button class="b" id="catch">Tick everything before it</button>
+<strong>If a mission hasn't unlocked</strong>
+<p>Tap that character at the top, do their next one and come back. Some missions need a phone call or some in-game time first.</p>
+<strong>About this order</strong>
+<p>There is no official one. The missions marked Crossover are the solid part, where stories share an event or lead into each other. The ones between are a fan's best fit.</p>
+<button class="b" id="reset">Untick everything</button>
+</section></main>
+<div id="toast" hidden><span id="msg" role="status"></span><button id="undo">Undo</button></div>
+<script>{
+// part: [title, [character, giver, missions separated by |]...]; a trailing * marks a crossover
+const P=[
+["Niko arrives",
+["n","Roman","The Cousins Bellic|It's Your Call|Three's a Crowd|Bleed Out"],["n","Michelle","First Date"],["n","Roman","Easy Fare|Jamaican Heat"],["n","Vlad","Bull in a China Shop|Hung Out to Dry|Clean Getaway|Ivan the Not So Terrible"],["n","Little Jacob","Concrete Jungle"],["n","Roman","Uncle Vlad|Crime and Punishment"],["n","Faustin","Do You Have Protection?"],["n","Little Jacob","Shadow"]],
+["Johnny joins",
+["j","Billy Grey","Clean and Serene"],["n","Faustin","Final Destination"],["j","Billy Grey","Angels in America"],["n","Faustin","No Love Lost*"],["j","Billy Grey","It's War*"],["n","Roman","Logging On"],["n","Faustin","Rigged to Blow"],["n","Brucie","Search and Delete|Easy as Can Be"],["n","Dimitri","The Master and the Molotov|Russian Revolution"],["n","Roman","Roman's Sorrow"],["n","Brucie","Out of the Closet|No. 1"],["j","Billy Grey","Action/Reaction"],["n","Manny","Escuela of the Streets"],["j","Jim Fitzgerald","Liberty City Choppers"],["n","Manny","Street Sweeper"],["j","Jim Fitzgerald","Bad Cop Drop"],["n","Elizabeta","Luck of the Irish"],["j","Elizabeta","Buyer's Market*"],["n","Elizabeta","Blow Your Cover*"],["j","Thomas Stubbs","Politics"],["n","Manny","The Puerto Rican Connection"],["j","Ashley","Coming Down"],["n","Elizabeta","The Snow Storm|Have a Heart"],["n","Francis McReary (unknown caller)","Call and Collect"],["j","Thomas Stubbs","Off Route"],["n","Packie","Harboring a Grudge|Waste Not Want Knots|Three Leaf Clover*"]],
+["Luis joins",
+["l","Tony","I Luv LC*|Chinese Takeout*"],["j","Billy Grey","This Shit's Cursed*"],["n","Francis McReary","Final Interview|Holland Nights"],["j","Jim Fitzgerald","Hit the Pipe"],["l","Adriana, Luis's mum","Momma's Boy"],["n","Francis McReary","Lure"],["l","Armando & Henrique","Corner Kids"],["n","Playboy X","Deconstruction for Beginners"],["j","Jim Fitzgerald","End of Chapter|Bad Standing"],["n","Playboy X","Photo Shoot"],["l","Armando & Henrique","Clocking Off"],["j","Elizabeta","Heavy Toll"],["n","Dwayne","Ruff Rider"],["l","Tony","Practice Swing"],["j","Elizabeta","Marta Full of Grace"],["n","Dwayne","Undress to Kill"],["j","Elizabeta","Shifting Weight"],["l","Tony","Blog This!..."],["n","United Liberty Paper contact","Wrong is Right|Portrait of a Killer"],["j","Ashley","Roman's Holiday*"],["n","Mallorie","Hostile Negotiation*"],["n","Playboy X or Dwayne","The Holland Play"],["l","Tony","Bang Bang"],["n","United Liberty Paper contact","Dust Off|Paper Trail"],["n","Gerry McReary","Actions Speak Louder than Words|I Need Your Clothes, Your Boots, and Your Motorcycle"],["n","Derrick McReary","Smackdown"],["n","Ray Boccino","A Long Way to Fall"],["l","Tony","Boulevard Baby"],["n","Derrick McReary","Babysitting|Tunnel of Death"],["n","Francis McReary","Blood Brothers"],["n","Packie","Undertaker"]],
+["The diamonds",
+["l","Tony","Frosting on the Cake*"],["j","Ray Boccino","Diamonds in the Rough*"],["n","Ray Boccino","Taking in the Trash*"],["l","Mori Kibbutz","Kibbutz Number One"],["l","Yusuf","Sexy Time"],["n","Ray Boccino","Meltdown"],["l","Yusuf","High Dive"],["l","Tony","...Blog This!"],["l","Mori Kibbutz","This Ain't Checkers"],["n","Gerry McReary","I'll Take Her"],["n","Ray Boccino","Museum Piece*"],["j","Ray Boccino","Collector's Item*"],["l","Tony","Not So Fast*"],["j","Ray Boccino","Was It Worth It?*"],["n","Ray Boccino","No Way on the Subway*|Late Checkout|Weekend at Florian's"],["j","Thomas Stubbs","Get Lost"]],
+["Endgame",
+["n","Packie","Ransom"],["l","Tony","Ladies' Night*"],["n","Gerry McReary","She's a Keeper"],["l","Mori Kibbutz","No. 3"],["n","Bernie","Hating the Haters|Union Drive"],["l","Bulgarin","Going Deep"],["n","Bernie","Buoys Ahoy"],["n","Phil Bell","Truck Hustle"],["l","Yusuf","Caught with Your Pants Down"],["n","Pegorino","Pegorino's Pride|Payback"],["l","Bulgarin","Dropping In"],["n","Phil Bell","Catch the Wave"],["l","Yusuf","For the Man Who Has Everything"],["n","Phil Bell","Trespass"],["l","Bulgarin","In the Crosshairs"],["n","Phil Bell","To Live and Die in Alderney"],["n","Gerry McReary","Diamonds Are a Girl's Best Friend*"],["l","Tony","Ladies Half Price*"],["n","Jon Gravelli","Entourage|Dining Out|Liquidize the Assets"],["n","Pegorino","Flatline|Pest Control"],["n","United Liberty Paper contact","That Special Someone"],["n","Pegorino","One Last Thing"],["n","Niko himself or Pegorino, your choice","A Dish Served Cold or If the Price is Right"],["n","Roman","Mr. & Mrs. Bellic"],["l","Rocco","Party's Over"],["n","Little Jacob","Out of Commission or A Revenger's Tragedy"],["l","Tony","Departure Time"]]];
+const C={n:["niko","Niko"],j:["johnny","Johnny"],l:["luis","Luis"]},FIN={"Get Lost":1,"Out of Commission or A Revenger's Tragedy":1,"Departure Time":1};
+const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const M=[],seen={};
+P.forEach((p,pi)=>p.slice(1).forEach(([c,g,t])=>t.split("|").forEach(x=>{
+  const cross=x.endsWith("*"),name=cross?x.slice(0,-1):x;
+  let id=c+"-"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  if(seen[id])id+="-2";seen[id]=1;
+  M.push({id,c,g,name,cross,part:pi,n:M.length+1});
+})));
+
+// list, drawn once; later changes only touch classes
+let h="",part=-1,last="";
+for(const m of M){
+  if(m.part!==part){if(part>=0)h+="</div></section>";part=m.part;last="";h+=`<section class="part"><h2>${P[part][0]}</h2>`}
+  if(m.c!==last){if(last)h+="</div>";h+=`<div class="run ${C[m.c][0]}"><h3>Play as ${C[m.c][1]}</h3>`;last=m.c}
+  h+=`<label class="m" id="r-${m.id}"><input type="checkbox" id="c-${m.id}" data-i="${m.n-1}"><span><b>${esc(m.name)}</b><small>${m.n}. From ${esc(m.g)}${FIN[m.name]?`. ${C[m.c][1]}'s finale`:""}</small></span>${m.cross?"<em>Crossover</em>":""}</label>`;
+}
+$("list").innerHTML=h+"</div></section>";
+$("upto").innerHTML=M.map((m,i)=>`<option value="${i}">${m.n}. ${esc(m.name)} (${C[m.c][1]})</option>`).join("");
+$("chips").innerHTML=[["all","All"],...Object.entries(C).map(([k,v])=>[k,v[1]])].map(([k,t])=>`<button id="f-${k}" data-f="${k}" class="${k==="all"?"all":C[k][0]}">${t}<small></small></button>`).join("");
+
+const KEY="gta4-checklist-v1";
+let remote={},pend={},filter="all",hide=false,undo=null,timer,doc=null,ready=false,exists=false,busy=false,retry,state="Saved in this browser";
+try{const s=JSON.parse(localStorage.getItem(KEY))||{};remote=s.remote||{};pend=s.pend||{};filter=C[s.filter]?s.filter:"all";hide=!!s.hide}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({remote,pend,filter,hide}))}catch{}};
+const is=m=>!!(m.id in pend?pend[m.id]:remote[m.id]);
+const nextM=()=>M.find(m=>(filter==="all"||m.c===filter)&&!is(m));
+
+function paint(){
+  const nx=nextM(),tot=M.filter(is).length;
+  for(const m of M){
+    const r=$("r-"+m.id),d=is(m);$("c-"+m.id).checked=d;
+    r.classList.toggle("done",d);r.classList.toggle("next",m===nx);
+    r.hidden=(filter!=="all"&&m.c!==filter)||(hide&&d);
+  }
+  for(const s of document.querySelectorAll(".run,.part"))s.hidden=!s.querySelector(".m:not([hidden])");
+  for(const b of $("chips").children){
+    const k=b.dataset.f,a=k==="all"?M:M.filter(m=>m.c===k);
+    b.setAttribute("aria-pressed",k===filter);b.querySelector("small").textContent=a.filter(is).length+"/"+a.length;
+  }
+  $("top").className=nx?C[nx.c][0]:filter==="all"?"luis":C[filter][0];
+  $("who").textContent=nx?"Play as "+C[nx.c][1]:"Nothing left to play";
+  $("name").textContent=nx?nx.name:filter==="all"?"All three stories finished":C[filter][1]+"'s story finished";
+  $("from").textContent=nx?"Given by "+nx.g:"";
+  $("tick").hidden=$("find").hidden=!nx;
+  $("fill").style.width=tot/M.length*100+"%";
+  $("count").textContent=tot+" of "+M.length+" done";$("save").textContent=state;
+  $("hide").checked=hide;
+}
+function say(t,u){$("msg").textContent=t;undo=u;$("undo").hidden=!u;$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,7000)}
+function change(ch,msg){
+  const back={};for(const id in ch){back[id]=is({id});pend[id]=ch[id]}
+  keep();if(ready)state="Saving…";paint();flush();if(msg)say(msg,back);
+}
+async function flush(){
+  if(!ready||busy||!Object.keys(pend).length)return;
+  busy=true;clearTimeout(retry);const sent={...pend};
+  try{
+    if(exists)await doc.update({done:sent});else{await doc.set({done:sent});exists=true}
+    for(const k in sent){remote[k]=sent[k];if(pend[k]===sent[k])delete pend[k]}
+    state=Object.keys(pend).length?"Saving…":"Saved";busy=false;keep();paint();flush();
+  }catch(e){busy=false;state="Saved on this device only";paint();if(e?.code==="unavailable"||e?.code==="resource_exhausted")retry=setTimeout(flush,5000)}
+}
+const one=(m,v)=>change({[m.id]:v},(v?"Done: ":"Unticked: ")+m.name);
+$("list").addEventListener("change",e=>{const i=e.target.dataset.i;if(i!=null)one(M[i],e.target.checked)});
+$("tick").onclick=()=>{const m=nextM();if(m)one(m,true)};
+$("find").onclick=()=>{const m=nextM();if(m)$("r-"+m.id).scrollIntoView({block:"center"})};
+$("chips").onclick=e=>{const b=e.target.closest("button");if(b){filter=b.dataset.f;keep();paint()}};
+$("hide").onchange=e=>{hide=e.target.checked;keep();paint()};
+$("undo").onclick=()=>{const u=undo;$("toast").hidden=true;if(u)change(u)};
+$("catch").onclick=()=>{
+  const i=+$("upto").value,ch={};M.slice(0,i).forEach(m=>{if(!is(m))ch[m.id]=true});
+  const n=Object.keys(ch).length;n?change(ch,`Ticked ${n} mission${n>1?"s":""}`):say("Nothing before it left to tick",null);
+};
+$("reset").onclick=()=>{
+  const ch={};M.forEach(m=>{if(is(m))ch[m.id]=false});
+  Object.keys(ch).length?change(ch,"Unticked everything"):say("Nothing is ticked yet",null);
+};
+addEventListener("online",flush);
+paint();
+
+}</script></body></html>
