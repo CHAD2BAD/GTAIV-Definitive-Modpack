@@ -1,5 +1,7 @@
 # GTA IV Definitive Modpack
 
+![Algonquin at sunset, with Solitude lighting](docs/screenshots/skyline-sunset.jpg)
+
 GTA IV, The Lost and Damned and The Ballad of Gay Tony, set up the way they deserve to be played:
 
 - **Downgraded to 1.0.8.0** with every cut radio song back.
@@ -10,6 +12,17 @@ GTA IV, The Lost and Damned and The Ballad of Gay Tony, set up the way they dese
 The installer does all of it in **one click**, then checks every file it wrote against the tested setup.
 
 > This repository contains **no mod files and no game files**. Those belong to their authors, and most of them don't allow re-uploads. You download each mod from its official page (links below). The installer then combines them on your PC, exactly as tested.
+
+## Screenshots
+
+Taken in the installed game at 2560×1440: Solitude lighting, FusionFix, rain droplets on the lens.
+
+| | |
+|---|---|
+| ![Algonquin skyline at sunset, seen from across the river](docs/screenshots/bridge-sunset.jpg) | ![The same view in the rain](docs/screenshots/bridge-rain.jpg) |
+| ![Algonquin at night](docs/screenshots/skyline-night.jpg) | ![Niko in Bohan at sunset](docs/screenshots/niko-bohan-sunset.jpg) |
+
+![The 1.0.8.0 episode menu: GTA IV and Episodes from Liberty City](docs/screenshots/episode-menu.jpg)
 
 ---
 
