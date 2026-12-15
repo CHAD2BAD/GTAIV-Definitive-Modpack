@@ -193,6 +193,10 @@ Switch between **Niko (GTA IV)**, **Johnny (TLAD)** and **Luis (TBoGT)** at any 
 - Each character is saved into his own slot when you switch away: **slots 10, 11 and 12** of the load menu (files `SGTA409/410/411`). Don't overwrite those slots by hand.
 - **A character with no save yet:** switching to him starts his story from the beginning (the same as the pause menu's *Game > New*), after the man you were is saved as usual. Once he is free to roam after his first mission, he is saved into his switch slot and switches normally from then on.
 
+| 1. Niko switches to Luis | 2. Luis has no save: his story loads | 3. It starts from the beginning |
+|---|---|---|
+| ![Holding Left Alt as Niko, with Luis picked on the switch wheel](docs/screenshots/new-game-1-switch.jpg) | ![The Ballad of Gay Tony loading screen right after the switch](docs/screenshots/new-game-2-loading.jpg) | ![The opening cutscene of The Ballad of Gay Tony: Luis on the floor of the bank](docs/screenshots/new-game-3-intro.jpg) |
+
 The original mod is for the 1.2 Complete Edition and switches itself off on 1.0.8.0. This modpack **ports it to 1.0.8.0**:
 
 - the ScriptHookDotNet script becomes an IV-SDK .NET script, patched from the original download and compiled on your PC;
