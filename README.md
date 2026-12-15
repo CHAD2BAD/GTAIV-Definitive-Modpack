@@ -98,7 +98,7 @@ If the game was ever modded, uninstall it in Steam, delete what's left of its fo
 
 ### 2. Get this repository
 
-Click **Code > Download ZIP** at the top of this page and unpack it anywhere (for example your Desktop). If you use git, `git clone` works too.
+Download **[GTAIV-Definitive-Modpack-v1.0.0.zip](https://github.com/CHAD2BAD/GTAIV-Definitive-Modpack/releases/latest)** from the latest release and unpack it anywhere (for example your Desktop). Code > Download ZIP or `git clone` work too.
 
 ### 3. Download the mods
 
