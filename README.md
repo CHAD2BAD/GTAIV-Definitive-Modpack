@@ -201,7 +201,7 @@ GTA IV, The Lost and Damned and The Ballad of Gay Tony take place at the same ti
 
 - The top of the page always shows **the next mission**, who to play it as, and who gives it, in that character's colour. **Mark done** ticks it off.
 - Filter by **Niko**, **Johnny** or **Luis**, hide finished missions, and undo any tick.
-- **Catch up** ticks everything before a chosen mission, if you're already part way through.
+- **Already part-way through?** Pick a mission and press **Tick everything before it**.
 - Crossover missions (the same event seen by two characters) are marked.
 - Ticks are saved **in that browser only**: no account, nothing sent anywhere. Use the same browser on the same device each time.
 
